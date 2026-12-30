@@ -33,7 +33,6 @@ services:
       - odoo
       - --config=/etc/odoo/odoo.conf
       - --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
-      - --admin-passwd=${ODOO_ADMIN_PASSWORD:?Set ODOO_ADMIN_PASSWORD in .env}
 volumes:
   odoo-db-data:
   odoo-web-data:
