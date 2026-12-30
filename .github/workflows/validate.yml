@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  static-validation:
+    name: Static repository validation
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -38,9 +39,10 @@ jobs:
               if missing:
                   raise SystemExit(f"{manifest}: missing keys {sorted(missing)}")
               addon_root = manifest.parent
-              for section, entries in data.get("assets", {}).items():
+              for entries in data.get("assets", {}).values():
                   for asset in entries:
-                      asset_path = addon_root / asset.split("/", 1)[1] if "/" in asset else addon_root / asset
+                      relative = asset.split("/", 1)[1] if "/" in asset else asset
+                      asset_path = addon_root / relative
                       if not asset_path.is_file():
                           raise SystemExit(f"{manifest}: missing asset {asset}")
               print(f"Validated manifest and assets: {manifest}")
@@ -67,3 +69,55 @@ jobs:
           POSTGRES_PASSWORD: ci-database-password-not-for-production
           ODOO_ADMIN_PASSWORD: ci-admin-password-not-for-production
         run: docker compose config --quiet
+
+  odoo-install-smoke:
+    name: Odoo 20 addon installation smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Prepare isolated CI environment
+        run: |
+          cat > .env <<'EOF'
+          POSTGRES_PASSWORD=ci-database-password-not-for-production
+          ODOO_ADMIN_PASSWORD=ci-admin-password-not-for-production
+          EOF
+      - name: Start PostgreSQL
+        run: docker compose up -d db
+      - name: Wait for PostgreSQL
+        run: |
+          for attempt in $(seq 1 30); do
+            if docker compose exec -T db pg_isready -U odoo -d postgres; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs db
+          exit 1
+      - name: Install Qncept theme into a clean Odoo database
+        run: |
+          docker compose run --rm odoo odoo \
+            --config=/etc/odoo/odoo.conf \
+            --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons \
+            --admin-passwd=ci-admin-password-not-for-production \
+            --db_host=db --db_user=odoo \
+            --db_password=ci-database-password-not-for-production \
+            -d qncept_ci -i qncept_erp_theme \
+            --without-demo=all --stop-after-init
+      - name: Start Odoo web service and verify HTTP response
+        run: |
+          docker compose up -d odoo
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8069/web/login >/dev/null; then
+              echo "Odoo web login endpoint is responding."
+              exit 0
+            fi
+            sleep 3
+          done
+          docker compose logs odoo
+          exit 1
+      - name: Stop CI services
+        if: always()
+        run: docker compose down -v
