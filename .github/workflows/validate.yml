@@ -67,7 +67,6 @@ jobs:
       - name: Validate Compose configuration
         env:
           POSTGRES_PASSWORD: ci-database-password-not-for-production
-          ODOO_ADMIN_PASSWORD: ci-admin-password-not-for-production
         run: docker compose config --quiet
 
   odoo-install-smoke:
@@ -82,7 +81,6 @@ jobs:
         run: |
           cat > .env <<'EOF'
           POSTGRES_PASSWORD=ci-database-password-not-for-production
-          ODOO_ADMIN_PASSWORD=ci-admin-password-not-for-production
           EOF
       - name: Start PostgreSQL
         run: docker compose up -d db
