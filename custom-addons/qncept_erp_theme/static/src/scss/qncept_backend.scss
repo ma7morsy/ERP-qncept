@@ -10,6 +10,7 @@
   --qncept-border: #e5e7eb;
   --qncept-text: #172033;
   --qncept-muted: #6b7280;
+  --qncept-focus: rgba(92, 92, 231, .16);
 }
 html, body, .o_web_client {
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
@@ -19,32 +20,43 @@ html, body, .o_web_client {
   background: var(--qncept-canvas);
 }
 .o_main_navbar {
+  min-height: 52px;
   background: var(--qncept-navy) !important;
   border: 0 !important;
-  box-shadow: 4px 0 18px rgba(11,18,32,.08);
+  box-shadow: 4px 0 18px rgba(11, 18, 32, .08);
 }
 .o_main_navbar .o_menu_brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 132px;
+  min-height: 42px;
+  padding: 0 14px 0 42px !important;
   color: #fff !important;
   font-weight: 700;
-  background: rgba(92,92,231,.2);
-  border: 1px solid rgba(169,155,255,.2);
+  background-color: rgba(92, 92, 231, .16) !important;
+  background-image: url("/qncept_erp_theme/static/src/img/qncept-mark-white.svg");
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  background-size: 26px 26px;
+  border: 1px solid rgba(169, 155, 255, .2);
   border-radius: 10px;
 }
 .o_main_navbar .o_menu_sections .dropdown-toggle,
 .o_main_navbar .o_menu_sections .o_nav_entry {
   color: #c8cde0 !important;
   border-radius: 9px !important;
+  transition: background-color .16s ease, color .16s ease;
 }
 .o_main_navbar .o_menu_sections .dropdown-toggle:hover,
 .o_main_navbar .o_menu_sections .o_nav_entry:hover {
   color: #fff !important;
-  background: rgba(169,155,255,.13) !important;
+  background: rgba(169, 155, 255, .13) !important;
 }
 .o_main_navbar .o_menu_sections .o-dropdown.show > button,
 .o_main_navbar .o_menu_sections .o_nav_entry.active {
   color: #fff !important;
-  background: linear-gradient(100deg,#5c5ce7,#4938d4) !important;
-  box-shadow: 0 4px 14px rgba(73,56,212,.25);
+  background: linear-gradient(100deg, #5c5ce7, #4938d4) !important;
+  box-shadow: 0 4px 14px rgba(73, 56, 212, .25);
 }
 .o_control_panel {
   margin: 12px 14px 10px;
@@ -52,7 +64,7 @@ html, body, .o_web_client {
   background: var(--qncept-surface);
   border: 1px solid var(--qncept-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(15,23,42,.035);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .035);
 }
 .o_content { padding: 0 14px 14px; }
 .btn-primary {
@@ -61,9 +73,14 @@ html, body, .o_web_client {
   border-radius: 9px !important;
   font-weight: 600;
 }
-.btn-primary:hover {
+.btn-primary:hover, .btn-primary:focus {
   background: var(--qncept-primary-strong) !important;
   border-color: var(--qncept-primary-strong) !important;
+}
+.btn-primary:focus-visible, .btn-secondary:focus-visible,
+.form-control:focus-visible, .o_input:focus-visible {
+  outline: 3px solid var(--qncept-focus);
+  outline-offset: 1px;
 }
 .btn-secondary {
   color: #34345f !important;
@@ -77,7 +94,7 @@ html, body, .o_web_client {
 }
 .form-control:focus, .o_input:focus {
   border-color: var(--qncept-primary) !important;
-  box-shadow: 0 0 0 .2rem rgba(92,92,231,.12) !important;
+  box-shadow: 0 0 0 .2rem rgba(92, 92, 231, .12) !important;
 }
 .o_list_view .o_list_table thead {
   background: #f7f7fc;
@@ -89,18 +106,26 @@ html, body, .o_web_client {
 .o_kanban_record, .o_form_view .oe_title, .o_form_view .o_group {
   border-radius: 10px;
 }
-.o_form_view .o_form_sheet_bg {
-  background: var(--qncept-canvas);
-}
+.o_form_view .o_form_sheet_bg { background: var(--qncept-canvas); }
 .o_form_view .o_form_sheet {
   border: 1px solid var(--qncept-border);
   border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(15,23,42,.04);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
 }
-.badge, .o_tag {
-  border-radius: 6px;
-}
+.badge, .o_tag { border-radius: 6px; }
 @media (max-width: 767.98px) {
+  .o_main_navbar .o_menu_brand {
+    min-width: 42px;
+    width: 42px;
+    overflow: hidden;
+    padding: 0 !important;
+    color: transparent !important;
+    background-position: center;
+  }
   .o_control_panel { margin: 8px; padding: 10px; }
   .o_content { padding: 0 8px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .o_main_navbar .o_menu_sections .dropdown-toggle,
+  .o_main_navbar .o_menu_sections .o_nav_entry { transition: none; }
 }

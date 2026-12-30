@@ -6,31 +6,45 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          submodules: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate addon manifest and Python files
+      - name: Validate addon manifests, Python and referenced assets
         run: |
           python - <<'PY'
           import ast
           from pathlib import Path
+
           addons = Path("custom-addons")
           manifests = list(addons.glob("*/__manifest__.py"))
           if not manifests:
               raise SystemExit("No addon manifests found")
+
           for manifest in manifests:
               data = ast.literal_eval(manifest.read_text(encoding="utf-8"))
               missing = {"name", "version", "depends", "installable"} - data.keys()
               if missing:
                   raise SystemExit(f"{manifest}: missing keys {sorted(missing)}")
-              print(f"Validated {manifest}")
+              addon_root = manifest.parent
+              for section, entries in data.get("assets", {}).items():
+                  for asset in entries:
+                      asset_path = addon_root / asset.split("/", 1)[1] if "/" in asset else addon_root / asset
+                      if not asset_path.is_file():
+                          raise SystemExit(f"{manifest}: missing asset {asset}")
+              print(f"Validated manifest and assets: {manifest}")
+
           for source in addons.rglob("*.py"):
               ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
               print(f"Parsed {source}")
@@ -44,6 +58,10 @@ jobs:
               ET.parse(source)
               print(f"Validated {source}")
           PY
+      - name: Validate theme logo references
+        run: |
+          test -s custom-addons/qncept_erp_theme/static/src/img/qncept-mark-white.svg
+          grep -Fq 'qncept-mark-white.svg' custom-addons/qncept_erp_theme/static/src/scss/qncept_backend.scss
       - name: Validate Compose configuration
         env:
           POSTGRES_PASSWORD: ci-database-password-not-for-production
