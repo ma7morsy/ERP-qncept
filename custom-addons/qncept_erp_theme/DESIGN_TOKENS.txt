@@ -1,0 +1,12 @@
+Qncept ERP design tokens
+Primary: #5C5CE7
+Primary strong: #4938D4
+Lavender: #A99BFF
+Navy: #0B1220
+Navy secondary: #1F2937
+Canvas: #F6F7FB
+Surface: #FFFFFF
+Border: #E5E7EB
+Text: #172033
+Muted: #6B7280
+Typography: Inter, Segoe UI, Roboto, Arial, sans-serif
