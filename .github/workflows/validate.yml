@@ -1,0 +1,51 @@
+name: Validate repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate addon manifest and Python files
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          addons = Path("custom-addons")
+          manifests = list(addons.glob("*/__manifest__.py"))
+          if not manifests:
+              raise SystemExit("No addon manifests found")
+          for manifest in manifests:
+              data = ast.literal_eval(manifest.read_text(encoding="utf-8"))
+              missing = {"name", "version", "depends", "installable"} - data.keys()
+              if missing:
+                  raise SystemExit(f"{manifest}: missing keys {sorted(missing)}")
+              print(f"Validated {manifest}")
+          for source in addons.rglob("*.py"):
+              ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
+              print(f"Parsed {source}")
+          PY
+      - name: Validate XML files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for source in Path("custom-addons").rglob("*.xml"):
+              ET.parse(source)
+              print(f"Validated {source}")
+          PY
+      - name: Validate Compose configuration
+        env:
+          POSTGRES_PASSWORD: ci-database-password-not-for-production
+          ODOO_ADMIN_PASSWORD: ci-admin-password-not-for-production
+        run: docker compose config --quiet

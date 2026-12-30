@@ -1,0 +1,8 @@
+.git
+.github
+.env
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.DS_Store
+odoo
