@@ -101,7 +101,6 @@ jobs:
           docker compose run --rm odoo odoo \
             --config=/etc/odoo/odoo.conf \
             --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons \
-            --admin-passwd=ci-admin-password-not-for-production \
             --db_host=db --db_user=odoo \
             --db_password=ci-database-password-not-for-production \
             -d qncept_ci -i qncept_erp_theme \
