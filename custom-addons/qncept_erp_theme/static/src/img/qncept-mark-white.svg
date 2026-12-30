@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Qncept">
+  <rect width="64" height="64" rx="15" fill="#0B1220"/>
+  <path d="M17 14h24a9 9 0 0 1 9 9v18a9 9 0 0 1-9 9H17V40h22V24H25v16h-8z" fill="#fff"/>
+  <path d="m37 39 15 15" stroke="#A99BFF" stroke-width="6" stroke-linecap="round"/>
+</svg>
