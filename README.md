@@ -13,7 +13,7 @@ Qncept-branded Odoo 20 foundation. The official Odoo source is tracked as a Git 
 1. Install Git and Docker Desktop (or Docker Engine with the Compose plugin).
 2. Clone with submodules: `git clone --recurse-submodules https://github.com/ma7morsy/ERP-qncept.git`.
 3. Enter `ERP-qncept` and copy `.env.example` to `.env`.
-4. Replace both example values with strong, unique local passwords. Do not commit `.env`.
+4. Replace the example database password with a strong, unique local password. Do not commit `.env`.
 5. Start the stack: `docker compose up -d`.
 6. Follow startup: `docker compose logs -f odoo`.
 7. Open `http://localhost:8069`, create a development database, update the Apps List, and install **Qncept ERP Theme**.
