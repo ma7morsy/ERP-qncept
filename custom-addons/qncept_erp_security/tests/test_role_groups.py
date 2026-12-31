@@ -158,6 +158,37 @@ class TestQnceptRoleGroups(TransactionCase):
         can_create_move = self.env["account.move"].with_user(user).browse().has_access("create")
         self.assertTrue(can_create_move, "Purchase User needs model-level access for the standard vendor bill workflow")
 
+    def test_hr_officer_cannot_access_employees_outside_allowed_companies(self):
+        company_a = self.env["res.company"].create({"name": "Qncept HR Company A"})
+        company_b = self.env["res.company"].create({"name": "Qncept HR Company B"})
+        external_employee = self.env["hr.employee"].create({
+            "name": "Company B Private Employee",
+            "company_id": company_b.id,
+        })
+        user = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Qncept HR Officer Company A",
+            "login": "qncept-hr-officer-company-a",
+            "email": "qncept-hr-officer-company-a@example.com",
+            "company_id": company_a.id,
+            "company_ids": [(6, 0, [company_a.id])],
+            "group_ids": [(6, 0, [
+                self.env.ref("base.group_user").id,
+                self.env.ref("qncept_erp_security.group_qncept_hr_officer").id,
+            ])],
+        })
+        Employee = self.env["hr.employee"].with_user(user).with_context(
+            allowed_company_ids=[company_a.id]
+        )
+        self.assertEqual(
+            Employee.search_count([("id", "=", external_employee.id)]),
+            0,
+            "HR Officer must not see employees from a disallowed company",
+        )
+        with self.assertRaises(AccessError):
+            Employee.browse(external_employee.id).write({
+                "name": "Unauthorized cross-company employee update",
+            })
+
     def test_hr_officer_cannot_create_recruitment_applicants(self):
         user = self._create_role_user("qncept-hr-recruitment-access-test", "group_qncept_hr_officer")
         can_create_applicant = self.env["hr.applicant"].with_user(user).browse().has_access("create")

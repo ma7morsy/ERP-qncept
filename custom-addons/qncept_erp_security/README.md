@@ -16,9 +16,9 @@ Assign these groups to users in addition to the appropriate company access confi
 ## Important boundaries
 
 - These are role bundles, not a complete segregation-of-duties policy.
-- No custom record rules are added. Odoo standard company and ownership rules remain authoritative.
+- A Qncept record rule restricts HR Officer employee records to the user's allowed companies. Odoo standard company and ownership rules remain authoritative for other business models.
 - Do not assign multiple conflicting roles without reviewing the combined permissions.
 - Employee self-service and portal access are not bundled. HR Officer currently implies the standard HR User and Time Off User groups; it does not add specialist attendance, expenses or recruitment groups.
 - Project Manager implies Odoo's standard Project Administrator group, including project configuration and reporting capabilities; validate this broader scope before assignment.
-- CI includes negative tests for Sales User accounting-entry creation, Inventory User chart-of-accounts creation, and Project Manager project creation outside the user's allowed companies. Read/write isolation and approval separation still require dedicated acceptance testing.
+- CI includes negative tests for Sales User accounting-entry creation, Inventory User chart-of-accounts creation, and cross-company read/write isolation for Project, Sales, Purchase, Finance, Inventory and HR roles. Approval separation still requires dedicated acceptance testing.
 - Technical administration is deliberately not implied by any business role.
