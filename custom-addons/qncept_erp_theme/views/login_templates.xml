@@ -6,7 +6,7 @@
         </xpath>
         <xpath expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' card-body ')]/t[@t-out='0']" position="before">
             <div class="qncept-login-brand text-center">
-                <img src="/qncept_erp_theme/static/src/img/qncept-logo-dark.svg"
+                <img src="/qncept_erp_theme/static/src/img/qncept-brand-light.svg"
                      alt="QNCEPT" class="qncept-login-logo"/>
                 <div class="qncept-login-product">ERP</div>
                 <p class="qncept-login-tagline">One platform. Complete business control.</p>
