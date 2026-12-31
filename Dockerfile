@@ -5,4 +5,6 @@ COPY --chown=odoo:odoo custom-addons/ /mnt/extra-addons/
 COPY config/odoo.conf /etc/odoo/odoo.conf
 USER odoo
 
-CMD ["odoo", "--config=/etc/odoo/odoo.conf", "--addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons"]
+# Render supplies DB_* settings as environment variables.
+# Keep secrets out of the image and repository.
+CMD ["sh", "-c", "exec odoo --config=/etc/odoo/odoo.conf --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons --db_host=\"$DB_HOST\" --db_port=\"${DB_PORT:-5432}\" --db_user=\"$DB_USER\" --db_password=\"$DB_PASSWORD\" --db_sslmode=require --http-interface=0.0.0.0 --http-port=\"${PORT:-10000}\""]
