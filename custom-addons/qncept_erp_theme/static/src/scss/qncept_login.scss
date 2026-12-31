@@ -51,3 +51,76 @@ body:has(.qncept_login_card) {
         .card-body { padding: 1.5rem !important; }
     }
 }
+
+
+// QNCEPT database selector — keep Odoo's native links and manager actions intact.
+body:has(.o_database_list):not(:has(.oe_login_form)) {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 0% 0%, rgba(91, 61, 245, .14), transparent 34%),
+      radial-gradient(ellipse at 100% 100%, rgba(169, 155, 255, .18), transparent 30%),
+      #f7f6fc !important;
+
+    .container.py-5 {
+        width: min(100% - 2rem, 900px);
+        max-width: 900px;
+        padding-top: clamp(2.5rem, 8vh, 5.5rem) !important;
+        margin-inline: auto;
+    }
+
+    .container.py-5::before {
+        content: "";
+        display: block;
+        width: min(420px, 78vw);
+        height: 108px;
+        margin: 0 auto 2rem;
+        background: url("/qncept_erp_theme/static/src/img/qncept-brand-light.svg") center / contain no-repeat;
+    }
+
+    .o_database_list {
+        width: 100%;
+        max-width: 900px !important;
+        margin: 0 auto;
+        padding: 1.75rem 2rem !important;
+        border: 1px solid #e7e3f6 !important;
+        border-radius: 20px !important;
+        background: rgba(255, 255, 255, .96) !important;
+        box-shadow: 0 24px 70px rgba(25, 18, 72, .10) !important;
+        color: #0d1030;
+
+        .card-body { padding: 0 !important; }
+        a {
+            color: #4f32d8;
+            text-decoration: none;
+            &:hover { color: #3520a8; text-decoration: none; }
+        }
+        .alert, .alert-warning {
+            border: 1px solid #f4d99b;
+            border-radius: 12px;
+            background: #fff8e6;
+            color: #684b12;
+        }
+        .list-group {
+            overflow: hidden;
+            border: 1px solid #e6e3f1;
+            border-radius: 12px;
+        }
+        .list-group-item {
+            min-height: 58px;
+            padding: 1rem 1.15rem;
+            border-color: #eceaf4;
+            background: #fff;
+            &:hover { background: #f7f5ff; }
+        }
+        .btn, button {
+            border-radius: 9px;
+        }
+        .border-top { border-color: #eceaf4 !important; }
+    }
+
+    @media (max-width: 600px) {
+        .container.py-5 { width: calc(100% - 1.25rem); padding-top: 2rem !important; }
+        .container.py-5::before { height: 78px; margin-bottom: 1.25rem; }
+        .o_database_list { padding: 1.1rem !important; border-radius: 15px !important; }
+    }
+}
