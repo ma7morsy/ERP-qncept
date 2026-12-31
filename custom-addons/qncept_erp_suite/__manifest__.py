@@ -1,13 +1,14 @@
 {
     "name": "Qncept ERP Suite",
     "summary": "Installs the core Odoo business applications selected for Qncept ERP",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.2.0",
     "category": "Productivity",
     "author": "Qncept",
     "license": "LGPL-3",
     "depends": [
         "qncept_erp_theme",
         "qncept_erp_dashboard",
+        "qncept_erp_security",
         "contacts",
         "account",
         "crm",
