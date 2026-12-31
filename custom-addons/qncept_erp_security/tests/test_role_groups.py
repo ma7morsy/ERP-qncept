@@ -115,6 +115,46 @@ class TestQnceptRoleGroups(TransactionCase):
         self.assertNotIn("private_phone", visible_fields)
         self.assertNotIn("birthday", visible_fields)
 
+    def test_project_manager_cannot_modify_project_outside_allowed_companies(self):
+        company_a = self.env["res.company"].create({"name": "Qncept Write Company A"})
+        company_b = self.env["res.company"].create({"name": "Qncept Write Company B"})
+        external_project = self.env["project.project"].create({
+            "name": "Protected Company B Project",
+            "company_id": company_b.id,
+        })
+        employee_group = self.env.ref("base.group_user")
+        project_manager_role = self.env.ref("qncept_erp_security.group_qncept_project_manager")
+        user = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Qncept Project Writer A",
+            "login": "qncept-project-writer-company-a",
+            "email": "qncept-project-writer-a@example.com",
+            "company_id": company_a.id,
+            "company_ids": [(6, 0, [company_a.id])],
+            "group_ids": [(6, 0, [employee_group.id, project_manager_role.id])],
+        })
+        project = self.env["project.project"].with_user(user).with_context(
+            allowed_company_ids=[company_a.id]
+        ).browse(external_project.id)
+        with self.assertRaises(AccessError):
+            project.write({"name": "Unauthorized modification"})
+
+    def test_sales_user_cannot_read_private_employee_fields(self):
+        employee = self.env["hr.employee"].create({
+            "name": "Qncept Privacy Test Employee",
+            "company_id": self.env.company.id,
+            "private_email": "private.employee@example.com",
+            "private_phone": "+201000000000",
+            "birthday": "1990-01-01",
+        })
+        user = self._create_role_user("qncept-sales-private-read-test", "group_qncept_sales_user")
+        employee_as_sales = self.env["hr.employee"].with_user(user).browse(employee.id)
+        with self.assertRaises(AccessError):
+            employee_as_sales.read(["private_email"])
+        with self.assertRaises(AccessError):
+            employee_as_sales.read(["private_phone"])
+        with self.assertRaises(AccessError):
+            employee_as_sales.read(["birthday"])
+
     def test_purchase_user_has_purchase_bill_model_access(self):
         user = self._create_role_user("qncept-purchase-bill-access-test", "group_qncept_purchase_user")
         can_create_move = self.env["account.move"].with_user(user).browse().has_access("create")
