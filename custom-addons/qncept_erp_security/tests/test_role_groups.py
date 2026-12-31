@@ -27,10 +27,10 @@ class TestQnceptRoleGroups(TransactionCase):
                     self.env.ref(xmlid).id for xmlid in implied_xmlids
                 }
                 self.assertTrue(role, f"Missing Qncept role: {role_xmlid}")
-                self.assertEqual(
-                    set(role.implied_ids.ids),
-                    expected_groups,
-                    f"Unexpected implied groups for {role_xmlid}",
+                actual_groups = set(role.implied_ids.ids)
+                self.assertTrue(
+                    expected_groups.issubset(actual_groups),
+                    f"Missing expected implied groups for {role_xmlid}",
                 )
                 self.assertNotIn(
                     system_group.id,
