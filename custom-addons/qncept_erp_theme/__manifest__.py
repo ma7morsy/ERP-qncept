@@ -1,7 +1,7 @@
 {
     "name": "Qncept ERP Theme",
     "summary": "Qncept-branded backend theme and shared frontend design system for Odoo 20",
-    "version": "20.0.1.4.0",
+    "version": "20.0.1.5.0",
     "category": "Themes/Backend",
     "author": "Qncept",
     "license": "LGPL-3",
