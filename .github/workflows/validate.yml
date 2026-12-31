@@ -94,14 +94,14 @@ jobs:
           done
           docker compose logs db
           exit 1
-      - name: Install Qncept theme into a clean Odoo database
+      - name: Install Qncept ERP Suite into a clean Odoo database
         run: |
           docker compose run --rm odoo odoo \
             --config=/etc/odoo/odoo.conf \
             --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons \
             --db_host=db --db_user=odoo \
             --db_password=ci-database-password-not-for-production \
-            -d qncept_ci -i qncept_erp_theme \
+            -d qncept_ci -i qncept_erp_suite \
             --without-demo=all --stop-after-init
       - name: Start Odoo web service and verify HTTP response
         run: |
