@@ -50,6 +50,14 @@ class TestQnceptRoleGroups(TransactionCase):
         self.assertFalse(user.has_group("hr_recruitment.group_hr_recruitment_interviewer"))
         self.assertFalse(user.has_group("hr_recruitment.group_hr_recruitment_user"))
 
+    def test_sales_roles_keep_own_documents_vs_all_documents_boundary(self):
+        sales_user = self._create_role_user("qncept-sales-own-documents-test", "group_qncept_sales_user")
+        sales_manager = self._create_role_user("qncept-sales-manager-all-documents-test", "group_qncept_sales_manager")
+
+        self.assertTrue(sales_user.has_group("sales_team.group_sale_salesman"))
+        self.assertFalse(sales_user.has_group("sales_team.group_sale_salesman_all_leads"))
+        self.assertTrue(sales_manager.has_group("sales_team.group_sale_salesman_all_leads"))
+
     def test_finance_user_can_create_customer_invoices(self):
         user = self._create_role_user("qncept-finance-access-test", "group_qncept_finance_user")
         can_create_move = self.env["account.move"].with_user(user).browse().has_access("create")

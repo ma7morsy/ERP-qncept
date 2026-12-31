@@ -54,7 +54,7 @@ The CI suite checks both group membership and model-level access:
 
 - Purchase User receives the standard Purchase User group, not Purchase Administrator, and has model-level create access on accounting moves for the standard vendor-bill workflow. This does not validate bill approval, posting, or company/record-rule scope.
 - HR Officer receives employee and time-off officer access without attendance officer, expense approver, or recruitment interviewer/officer groups. The HR Officer cannot create recruitment applicants at model level; private employee field and record visibility still require dedicated tests.
-- Sales User cannot create accounting moves at model level.
+- Sales User cannot create accounting moves at model level.\n- Sales User receives Odoo's own-documents sales group and not the all-documents group; Sales Manager receives the all-documents group. This verifies group mapping, not the actual CRM/Sales record-rule results.
 - Inventory User cannot create chart-of-account records at model level.
 - Finance User has model-level create access for the standard invoicing workflow.
 - Project Manager cannot create a project in a company outside the user's allowed-company set.
