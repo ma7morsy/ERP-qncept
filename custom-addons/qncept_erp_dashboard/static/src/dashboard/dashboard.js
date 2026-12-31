@@ -15,7 +15,7 @@ export class QnceptOperationsDashboard extends Component {
                 { label: "Open Opportunities", model: "crm.lead", domain: [["type", "=", "opportunity"], ["active", "=", true]] },
                 { label: "Sales Orders", model: "sale.order", domain: [["state", "in", ["sale", "done"]]] },
                 { label: "Purchase Orders", model: "purchase.order", domain: [["state", "in", ["purchase", "done"]]] },
-                { label: "Active Tasks", model: "project.task", domain: [["active", "=", true]] },
+                { label: "Unarchived Tasks", model: "project.task", domain: [["active", "=", true]] },
                 { label: "Employees", model: "hr.employee", domain: [["active", "=", true]] },
             ];
             const results = await Promise.all(definitions.map(async (item) => {
