@@ -4,22 +4,22 @@ This addon is the curated installation entry point for the first Qncept ERP rele
 
 ## Included applications
 
-| Business area | Odoo technical module | Purpose |
-|---|---|---|
-| Contacts | `contacts` | Companies and contact records |
-| Invoicing & Payments | `account` | Customer invoices, vendor bills and payment workflows available in the selected Odoo 20 edition |
-| CRM | `crm` | Leads, opportunities and pipeline |
-| Sales | `sale_management` | Quotations, sales orders and invoicing handoff |
-| Purchasing | `purchase` | Vendor purchasing and purchase orders |
-| Inventory | `stock` | Warehouses, receipts, deliveries and stock moves |
-| Employees | `hr` | Employee directory and employee records |
-| Attendance | `hr_attendance` | Employee check-in/check-out and attendance tracking |
-| Time Off | `hr_holidays` | Leave allocation and leave requests |
-| Expenses | `hr_expense` | Employee expense submission and validation workflow |
-| Recruitment | `hr_recruitment` | Job positions and recruitment pipeline |
-| Timesheets | `hr_timesheet` | Employee time entries on projects and tasks |
-| Projects | `project` | Projects, tasks and operational follow-up |
-| Qncept UI | `qncept_erp_theme` | Qncept backend branding and visual theme |
+- **Contacts** (`contacts`): companies and contact records.
+- **Invoicing & Payments** (`account`): customer invoices, vendor bills and payment workflows available in the selected Odoo 20 edition.
+- **CRM** (`crm`): leads, opportunities and pipeline.
+- **Sales** (`sale_management`): quotations, sales orders and invoicing handoff.
+- **Purchasing** (`purchase`): vendor purchasing and purchase orders.
+- **Inventory** (`stock`): warehouses, receipts, deliveries and stock moves.
+- **Employees** (`hr`): employee directory and employee records.
+- **Attendance** (`hr_attendance`): employee check-in/check-out and attendance tracking.
+- **Time Off** (`hr_holidays`): leave allocation and leave requests.
+- **Expenses** (`hr_expense`): employee expense submission and validation workflow.
+- **Recruitment** (`hr_recruitment`): job positions and recruitment pipeline.
+- **Timesheets** (`hr_timesheet`): employee time entries on projects and tasks.
+- **Projects** (`project`): projects, tasks and operational follow-up.
+- **Qncept UI** (`qncept_erp_theme`): Qncept backend branding and visual theme.
+- **Qncept Operations Dashboard** (`qncept_erp_dashboard`): user-scoped operational record counts.
+- **Qncept Security Roles** (`qncept_erp_security`): business-role groups mapped to Odoo standard groups.
 
 ## Installation
 
