@@ -2,7 +2,7 @@
 
 The Qncept ERP Security Roles addon provides real Odoo groups for Sales User/Manager, Finance User/Manager, Purchase User/Manager, Inventory User/Manager, HR Officer and Project Manager. Each Qncept group implies its corresponding Odoo standard group. The groups are installed through the Qncept ERP Suite.
 
-These role bundles use Odoo ACLs and standard record rules, plus a Qncept HR employee company-scope rule. They do not implement approval separation or a complete employee self-service model. Assign roles only after confirming the user's permitted companies and testing the combined permissions in a staging database. Technical administration is not included in any business role.
+These role bundles use Odoo ACLs and standard record rules, including Odoo's standard HR employee multi-company restriction. They do not implement approval separation or a complete employee self-service model. Assign roles only after confirming the user's permitted companies and testing the combined permissions in a staging database. Technical administration is not included in any business role.
 
 ## Role matrix
 
@@ -37,7 +37,7 @@ These role bundles use Odoo ACLs and standard record rules, plus a Qncept HR emp
 ## Security rules and release gates
 
 1. **Least privilege:** grant only the minimum Qncept role group required. Avoid assigning multiple business roles without reviewing their combined implied permissions.
-2. **Company isolation:** Odoo standard multi-company rules remain in force for Project, Sales, Purchase, Finance and Inventory. Qncept adds an HR employee rule scoped to the HR Officer's allowed companies. Automated negative tests cover these company boundaries for users limited to Company A.
+2. **Company isolation:** Odoo standard multi-company rules remain in force for Project, Sales, Purchase, Finance and Inventory. Odoo's standard HR employee access domain includes records in allowed companies and company-neutral employees. Automated negative tests cover these company boundaries for users limited to Company A.
 3. **Ownership/team scope:** test salesperson and team visibility on leads, opportunities, quotations and orders.
 4. **Finance segregation:** separate invoice/bill entry, payment registration, reconciliation and configuration privileges according to the approved control model.
 5. **Purchasing segregation:** separate purchase request initiation, approval and PO confirmation where required.
@@ -53,7 +53,7 @@ The Project Manager bundle uses Odoo's standard Project Administrator group. Thi
 The CI suite checks both group membership and model-level access:
 
 - Purchase User receives the standard Purchase User group, not Purchase Administrator, and has model-level create access on accounting moves for the standard vendor-bill workflow. This does not validate bill approval, posting, or company/record-rule scope.
-- HR Officer receives employee and time-off officer access without attendance officer, expense approver, or recruitment interviewer/officer groups. The HR Officer cannot create recruitment applicants at model level. A Qncept record rule restricts employee records to allowed companies, and CI verifies cross-company employee read/write denial.
+- HR Officer receives employee and time-off officer access without attendance officer, expense approver, or recruitment interviewer/officer groups. The HR Officer cannot create recruitment applicants at model level. Odoo's standard HR employee access domain restricts company-specific employee records to allowed companies, and CI verifies cross-company employee read/write denial.
 - Sales User cannot create accounting moves at model level.
 - Sales User CRM visibility is owner-scoped for assigned leads and opportunities; unassigned CRM records remain visible under Odoo's standard rule. Sales Manager can see records assigned to another salesperson.
 - Sales User cannot modify another salesperson's assigned CRM record or sales order; Sales Manager can see another salesperson's sales order.
@@ -71,7 +71,7 @@ Model-level ACL checks do not prove record-rule isolation or end-to-end workflow
 
 - Cross-company Sales Manager visibility is tested for CRM leads and sales orders, and cross-company sales-order writes are denied. Other business roles and additional CRM/Sales models still need coverage.
 - Test purchase approval separation and whether a requester can approve their own purchase, if the approved policy requires separation. Cross-company Purchase Order read/write denial is covered for Purchase User and Purchase Manager.
-- Test non-HR access to private employee fields and HR documents. Validate the HR employee company rule against shared/company-neutral employee records and multi-company HR operating scenarios.
+- Test non-HR access to private employee fields and HR documents. Validate the standard HR employee company domain against shared/company-neutral employee records and multi-company HR operating scenarios.
 - Extend cross-company read/write tests to Sales User, Finance, Purchase, Inventory and HR roles, and to additional models beyond CRM leads and sales orders.
 - Test portal/backend isolation and portal record ownership.
 - Validate Finance User/Manager posting, payment, reconciliation and configuration boundaries against the approved finance control model. Cross-company account.move read/write denial is covered for both finance roles.

@@ -16,7 +16,7 @@ Assign these groups to users in addition to the appropriate company access confi
 ## Important boundaries
 
 - These are role bundles, not a complete segregation-of-duties policy.
-- A Qncept record rule restricts HR Officer employee records to the user's allowed companies. Odoo standard company and ownership rules remain authoritative for other business models.
+- Odoo's standard HR employee multi-company access domain restricts company-specific employee records to the user's allowed companies while retaining company-neutral records. Odoo standard company and ownership rules remain authoritative.
 - Do not assign multiple conflicting roles without reviewing the combined permissions.
 - Employee self-service and portal access are not bundled. HR Officer currently implies the standard HR User and Time Off User groups; it does not add specialist attendance, expenses or recruitment groups.
 - Project Manager implies Odoo's standard Project Administrator group, including project configuration and reporting capabilities; validate this broader scope before assignment.
