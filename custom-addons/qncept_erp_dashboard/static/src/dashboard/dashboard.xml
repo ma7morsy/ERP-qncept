@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="qncept_erp_dashboard.OperationsDashboard">
+        <main class="o_qncept_dashboard">
+            <header class="o_qncept_dashboard__header">
+                <div>
+                    <h1>Qncept Overview</h1>
+                    <p>Operational snapshot based on records you are allowed to access.</p>
+                </div>
+            </header>
+            <div t-if="state.loading" class="o_qncept_dashboard__loading" role="status">
+                Loading operational metrics…
+            </div>
+            <div t-else="" class="o_qncept_dashboard__grid">
+                <t t-foreach="state.metrics" t-as="metric" t-key="metric.label">
+                    <section class="o_qncept_metric">
+                        <span class="o_qncept_metric__label" t-esc="metric.label"/>
+                        <strong class="o_qncept_metric__value" t-esc="metric.value"/>
+                        <small t-if="!metric.available">Not available for your access level</small>
+                    </section>
+                </t>
+            </div>
+            <p t-if="state.error" class="o_qncept_dashboard__notice" role="status">
+                No metrics are available for this account. Contact your ERP administrator to review access groups.
+            </p>
+            <footer class="o_qncept_dashboard__footer">
+                Counts reflect accessible records, not necessarily company-wide totals.
+            </footer>
+        </main>
+    </t>
+</templates>

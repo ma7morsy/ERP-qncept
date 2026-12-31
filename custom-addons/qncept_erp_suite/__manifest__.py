@@ -7,6 +7,7 @@
     "license": "LGPL-3",
     "depends": [
         "qncept_erp_theme",
+        "qncept_erp_dashboard",
         "contacts",
         "account",
         "crm",

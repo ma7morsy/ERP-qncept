@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_qncept_operations_dashboard" model="ir.actions.client">
+        <field name="name">Qncept Overview</field>
+        <field name="tag">qncept_erp_dashboard.operations</field>
+    </record>
+    <menuitem id="menu_qncept_dashboard_root"
+              name="Qncept Overview"
+              sequence="1"
+              action="action_qncept_operations_dashboard"
+              groups="base.group_user"/>
+</odoo>
