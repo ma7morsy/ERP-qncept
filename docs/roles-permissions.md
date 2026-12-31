@@ -67,7 +67,7 @@ Model-level ACL checks do not prove record-rule isolation or end-to-end workflow
 ## Remaining security validation
 
 - Cross-company Sales Manager visibility is tested for CRM leads and sales orders, and cross-company sales-order writes are denied. Other business roles and additional CRM/Sales models still need coverage.
-- Test purchase approval separation and whether a requester can approve their own purchase, if the approved policy requires separation.
+- Test purchase approval separation and whether a requester can approve their own purchase, if the approved policy requires separation. Cross-company Purchase Order read/write denial is covered for Purchase User and Purchase Manager.
 - Test non-HR access to private employee fields and HR documents.
 - Extend cross-company read/write tests to Sales User, Finance, Purchase, Inventory and HR roles, and to additional models beyond CRM leads and sales orders.
 - Test portal/backend isolation and portal record ownership.

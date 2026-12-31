@@ -330,3 +330,39 @@ class TestQnceptRoleGroups(TransactionCase):
         ).browse(external_order.id)
         with self.assertRaises(AccessError):
             order.write({"client_order_ref": "unauthorized cross-company write"})
+
+    def test_purchase_roles_cannot_access_purchase_orders_outside_allowed_companies(self):
+        company_a = self.env["res.company"].create({"name": "Qncept Purchase Company A"})
+        company_b = self.env["res.company"].create({"name": "Qncept Purchase Company B"})
+        vendor = self.env["res.partner"].create({"name": "Qncept External Vendor"})
+        external_order = self.env["purchase.order"].create({
+            "partner_id": vendor.id,
+            "company_id": company_b.id,
+        })
+        employee_group = self.env.ref("base.group_user")
+        for role_xmlid, login in (
+            ("group_qncept_purchase_user", "qncept-purchase-user-company-a"),
+            ("group_qncept_purchase_manager", "qncept-purchase-manager-company-a"),
+        ):
+            with self.subTest(role=role_xmlid):
+                role = self.env.ref(f"qncept_erp_security.{role_xmlid}")
+                user = self.env["res.users"].with_context(no_reset_password=True).create({
+                    "name": login,
+                    "login": login,
+                    "email": f"{login}@example.com",
+                    "company_id": company_a.id,
+                    "company_ids": [(6, 0, [company_a.id])],
+                    "group_ids": [(6, 0, [employee_group.id, role.id])],
+                })
+                PurchaseOrder = self.env["purchase.order"].with_user(user).with_context(
+                    allowed_company_ids=[company_a.id]
+                )
+                self.assertEqual(
+                    PurchaseOrder.search_count([("id", "=", external_order.id)]),
+                    0,
+                    "Purchase roles must not see orders belonging to a disallowed company",
+                )
+                with self.assertRaises(AccessError):
+                    PurchaseOrder.browse(external_order.id).write({
+                        "origin": "unauthorized cross-company update",
+                    })
