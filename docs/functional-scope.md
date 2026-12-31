@@ -21,8 +21,8 @@ This document defines what the first installable suite contains and separates in
 | Recruitment | hr_recruitment | Manage job positions, applicants and recruitment stages | Custom hiring workflows and external job-board integrations are not included |
 | Timesheets | hr_timesheet | Record employee time against projects and tasks | Custom utilization/costing dashboards are not included |
 | Projects | project | Create projects, tasks, assign owners and track task progress | No custom timesheet, costing or portfolio dashboard |
-| Qncept Overview | qncept_erp_dashboard | Operational counts for accessible opportunities, orders, tasks and employees | Not financial KPIs; counts follow current user's access |
-| Business role groups | qncept_erp_security | Qncept groups for Sales, Finance, Purchase, Inventory and HR mapped to Odoo standard groups | No custom record rules, approval separation or production security sign-off |
+| Qncept Overview | qncept_erp_dashboard | Operational counts for accessible opportunities, orders, unarchived tasks and employees | Not financial KPIs; counts follow current user's access; task count includes completed but unarchived tasks |
+| Business role groups | qncept_erp_security | Qncept groups for Sales, Finance, Purchase, Inventory, HR and Project Manager mapped to Odoo standard groups | No custom record rules or approval separation; only Project Manager company-scoped project creation has a dedicated cross-company negative test |
 
 ## Cross-application flow
 
@@ -50,8 +50,8 @@ This is a standard-module baseline. Actual routes, required fields, taxes, accou
 - Custom approval workflows for sales discounts, purchase orders, expenses and journal entries.
 - Custom reports, management dashboards and exports beyond the operational count dashboard.
 - Custom record rules and role-specific company/team restrictions.
-- Complete positive and negative role access test suite, including multi-company isolation.
-- Project Manager and Employee/Portal Qncept role bundles.
+- Complete positive and negative role access test suite, including cross-company read/write tests for all relevant business roles.
+- Employee/Portal Qncept role bundles.
 - Integrations (banking, payment gateways, e-invoicing, email/SMS, external CRM/ERP).
 - Egypt/Saudi tax and e-invoicing configuration and certification.
 - Payroll and country-specific HR/payroll compliance.

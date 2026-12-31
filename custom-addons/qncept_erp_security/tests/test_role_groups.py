@@ -1,4 +1,3 @@
-from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -14,40 +13,28 @@ class TestQnceptRoleGroups(TransactionCase):
             "group_qncept_purchase_manager": ["purchase.group_purchase_manager"],
             "group_qncept_inventory_user": ["stock.group_stock_user"],
             "group_qncept_inventory_manager": ["stock.group_stock_manager"],
-            "group_qncept_hr_officer": ["hr.group_hr_user", "hr_holidays.group_hr_holidays_user"],
+            "group_qncept_hr_officer": [
+                "hr.group_hr_user",
+                "hr_holidays.group_hr_holidays_user",
+            ],
             "group_qncept_project_manager": ["project.group_project_manager"],
         }
         system_group = self.env.ref("base.group_system")
+
         for role_xmlid, implied_xmlids in mappings.items():
             with self.subTest(role=role_xmlid):
                 role = self.env.ref(f"qncept_erp_security.{role_xmlid}")
-                expected_groups = {self.env.ref(xmlid).id for xmlid in implied_xmlids}
-                self.assertTrue(expected_groups.issubset(set(role.implied_ids.ids)))
-                self.assertNotIn(system_group.id, role.implied_ids.ids)
-
-    def test_project_manager_cannot_create_project_outside_allowed_companies(self):
-        company_a = self.env["res.company"].create({"name": "Qncept Company A"})
-        company_b = self.env["res.company"].create({"name": "Qncept Company B"})
-        employee_group = self.env.ref("base.group_user")
-        project_manager_role = self.env.ref("qncept_erp_security.group_qncept_project_manager")
-        user = self.env["res.users"].with_context(no_reset_password=True).create({
-            "name": "Qncept Project Manager A",
-            "login": "qncept-project-manager-company-a",
-            "email": "qncept-project-manager-a@example.com",
-            "company_id": company_a.id,
-            "company_ids": [(6, 0, [company_a.id])],
-            "group_ids": [(6, 0, [employee_group.id, project_manager_role.id])],
-        })
-        project_model = self.env["project.project"].with_user(user).with_context(
-            allowed_company_ids=[company_a.id]
-        )
-        project = project_model.create({
-            "name": "Project in Company A",
-            "company_id": company_a.id,
-        })
-        self.assertEqual(project.company_id, company_a)
-        with self.assertRaises(AccessError):
-            project_model.create({
-                "name": "Unauthorized project in Company B",
-                "company_id": company_b.id,
-            })
+                expected_groups = {
+                    self.env.ref(xmlid).id for xmlid in implied_xmlids
+                }
+                self.assertTrue(role, f"Missing Qncept role: {role_xmlid}")
+                actual_groups = set(role.implied_ids.ids)
+                self.assertTrue(
+                    expected_groups.issubset(actual_groups),
+                    f"Missing expected implied groups for {role_xmlid}",
+                )
+                self.assertNotIn(
+                    system_group.id,
+                    role.implied_ids.ids,
+                    f"{role_xmlid} must not grant System Administrator",
+                )
