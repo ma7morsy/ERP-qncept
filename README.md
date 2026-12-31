@@ -41,4 +41,4 @@ The curated first-release application bundle is `qncept_erp_suite`. It installs 
 
 ## Functional scope
 
-See [the Qncept ERP functional baseline](docs/functional-scope.md) for installed application coverage, cross-application flows, explicit exclusions and release acceptance gates.
+See [the Qncept ERP functional baseline](docs/functional-scope.md) for installed application coverage, cross-application flows, explicit exclusions and release acceptance gates. See the [proposed roles and permissions baseline](docs/roles-permissions.md) for a role matrix and required security tests; it is not yet configured as custom security groups.
