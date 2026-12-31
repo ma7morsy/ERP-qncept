@@ -268,3 +268,65 @@ class TestQnceptRoleGroups(TransactionCase):
             0,
             "Shared sales-team membership must not expose another user's assigned sales order",
         )
+    def test_sales_manager_cannot_see_crm_or_sales_orders_outside_allowed_companies(self):
+        company_a = self.env["res.company"].create({"name": "Qncept Sales Company A"})
+        company_b = self.env["res.company"].create({"name": "Qncept Sales Company B"})
+        external_lead = self.env["crm.lead"].create({
+            "name": "Company B CRM lead",
+            "type": "lead",
+            "user_id": self.env.user.id,
+            "company_id": company_b.id,
+        })
+        partner = self.env["res.partner"].create({"name": "Qncept Company B Customer"})
+        external_order = self.env["sale.order"].create({
+            "partner_id": partner.id,
+            "user_id": self.env.user.id,
+            "company_id": company_b.id,
+        })
+        employee_group = self.env.ref("base.group_user")
+        sales_manager_role = self.env.ref("qncept_erp_security.group_qncept_sales_manager")
+        manager = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Qncept Sales Manager Company A",
+            "login": "qncept-sales-manager-company-a",
+            "email": "qncept-sales-manager-company-a@example.com",
+            "company_id": company_a.id,
+            "company_ids": [(6, 0, [company_a.id])],
+            "group_ids": [(6, 0, [employee_group.id, sales_manager_role.id])],
+        })
+        crm = self.env["crm.lead"].with_user(manager).with_context(allowed_company_ids=[company_a.id])
+        orders = self.env["sale.order"].with_user(manager).with_context(allowed_company_ids=[company_a.id])
+        self.assertEqual(
+            crm.search_count([("id", "=", external_lead.id)]),
+            0,
+            "Sales Manager must not see CRM records belonging to a disallowed company",
+        )
+        self.assertEqual(
+            orders.search_count([("id", "=", external_order.id)]),
+            0,
+            "Sales Manager must not see sales orders belonging to a disallowed company",
+        )
+
+    def test_sales_manager_cannot_modify_sales_order_outside_allowed_companies(self):
+        company_a = self.env["res.company"].create({"name": "Qncept Sales Write Company A"})
+        company_b = self.env["res.company"].create({"name": "Qncept Sales Write Company B"})
+        partner = self.env["res.partner"].create({"name": "Qncept External Sales Customer"})
+        external_order = self.env["sale.order"].create({
+            "partner_id": partner.id,
+            "user_id": self.env.user.id,
+            "company_id": company_b.id,
+        })
+        employee_group = self.env.ref("base.group_user")
+        sales_manager_role = self.env.ref("qncept_erp_security.group_qncept_sales_manager")
+        manager = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Qncept Sales Writer Company A",
+            "login": "qncept-sales-writer-company-a",
+            "email": "qncept-sales-writer-company-a@example.com",
+            "company_id": company_a.id,
+            "company_ids": [(6, 0, [company_a.id])],
+            "group_ids": [(6, 0, [employee_group.id, sales_manager_role.id])],
+        })
+        order = self.env["sale.order"].with_user(manager).with_context(
+            allowed_company_ids=[company_a.id]
+        ).browse(external_order.id)
+        with self.assertRaises(AccessError):
+            order.write({"client_order_ref": "unauthorized cross-company write"})

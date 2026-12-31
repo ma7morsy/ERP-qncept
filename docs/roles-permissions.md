@@ -66,10 +66,10 @@ Model-level ACL checks do not prove record-rule isolation or end-to-end workflow
 
 ## Remaining security validation
 
-- Test cross-company visibility for leads, opportunities, quotations and orders. Current automated tests cover salesperson ownership and confirm that shared team membership alone does not grant peer-record visibility; cross-company combinations remain outstanding.
+- Cross-company Sales Manager visibility is tested for CRM leads and sales orders, and cross-company sales-order writes are denied. Other business roles and additional CRM/Sales models still need coverage.
 - Test purchase approval separation and whether a requester can approve their own purchase, if the approved policy requires separation.
 - Test non-HR access to private employee fields and HR documents.
-- Test cross-company read/write boundaries for each relevant business role, not only Project Manager project creation.
+- Extend cross-company read/write tests to Sales User, Finance, Purchase, Inventory and HR roles, and to additional models beyond CRM leads and sales orders.
 - Test portal/backend isolation and portal record ownership.
 - Validate Finance User/Manager posting, payment, reconciliation and configuration boundaries against the approved finance control model.
 - Validate Inventory warehouse/location scope and sensitive stock configuration actions.
