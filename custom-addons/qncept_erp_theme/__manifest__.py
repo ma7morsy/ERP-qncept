@@ -1,7 +1,7 @@
 {
     "name": "Qncept ERP Theme",
-    "summary": "Qncept-branded backend theme for Odoo 20",
-    "version": "20.0.1.0.0",
+    "summary": "Qncept-branded backend theme and shared frontend design system for Odoo 20",
+    "version": "20.0.1.1.0",
     "category": "Themes/Backend",
     "license": "LGPL-3",
     "depends": ["web"],
@@ -9,6 +9,7 @@
     "assets": {
         "web.assets_backend": [
             "qncept_erp_theme/static/src/scss/qncept_backend.scss",
+            "qncept_erp_theme/static/src/scss/qncept_frontend.scss",
         ],
     },
     "installable": True,
