@@ -37,7 +37,7 @@ These role bundles do not replace Odoo ACLs or record rules. They do not create 
 ## Security rules and release gates
 
 1. **Least privilege:** grant only the minimum Qncept role group required. Avoid assigning multiple business roles without reviewing their combined implied permissions.
-2. **Company isolation:** Odoo standard multi-company rules remain in force. Automated negative tests cover Project Manager project access, Sales Manager CRM/Sales access, Purchase User/Manager purchase-order access, and Finance User/Manager accounting-move access for users limited to Company A.
+2. **Company isolation:** Odoo standard multi-company rules remain in force. Automated negative tests cover Project Manager project access, Sales Manager CRM/Sales access, Purchase User/Manager purchase-order access, Finance User/Manager accounting-move access, and Inventory User/Manager stock-picking access for users limited to Company A.
 3. **Ownership/team scope:** test salesperson and team visibility on leads, opportunities, quotations and orders.
 4. **Finance segregation:** separate invoice/bill entry, payment registration, reconciliation and configuration privileges according to the approved control model.
 5. **Purchasing segregation:** separate purchase request initiation, approval and PO confirmation where required.
@@ -62,6 +62,7 @@ The CI suite checks both group membership and model-level access:
 - Finance User has model-level create access for the standard invoicing workflow.
 - Project Manager cannot create a project in a company outside the user's allowed-company set.
 - Finance User and Finance Manager cannot read or modify accounting moves belonging to a company outside their allowed-company set.
+- Inventory User and Inventory Manager cannot read or modify stock pickings belonging to a company outside their allowed-company set.
 
 Model-level ACL checks do not prove record-rule isolation or end-to-end workflow approval behavior.
 
@@ -73,7 +74,7 @@ Model-level ACL checks do not prove record-rule isolation or end-to-end workflow
 - Extend cross-company read/write tests to Sales User, Finance, Purchase, Inventory and HR roles, and to additional models beyond CRM leads and sales orders.
 - Test portal/backend isolation and portal record ownership.
 - Validate Finance User/Manager posting, payment, reconciliation and configuration boundaries against the approved finance control model. Cross-company account.move read/write denial is covered for both finance roles.
-- Validate Inventory warehouse/location scope and sensitive stock configuration actions.
+- Cross-company stock-picking read/write denial is covered for Inventory User and Inventory Manager. Validate warehouse/location scope and sensitive stock configuration actions.
 
 ## Acceptance
 
