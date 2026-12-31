@@ -12,7 +12,12 @@ This addon is the curated installation entry point for the first Qncept ERP rele
 | Sales | `sale_management` | Quotations, sales orders and invoicing handoff |
 | Purchasing | `purchase` | Vendor purchasing and purchase orders |
 | Inventory | `stock` | Warehouses, receipts, deliveries and stock moves |
-| Employees | `hr` | Employee directory and employee records; payroll and full HR lifecycle are not included in this dependency |
+| Employees | `hr` | Employee directory and employee records |
+| Attendance | `hr_attendance` | Employee check-in/check-out and attendance tracking |
+| Time Off | `hr_holidays` | Leave allocation and leave requests |
+| Expenses | `hr_expense` | Employee expense submission and validation workflow |
+| Recruitment | `hr_recruitment` | Job positions and recruitment pipeline |
+| Timesheets | `hr_timesheet` | Employee time entries on projects and tasks |
 | Projects | `project` | Projects, tasks and operational follow-up |
 | Qncept UI | `qncept_erp_theme` | Qncept backend branding and visual theme |
 
@@ -31,6 +36,6 @@ For an existing database, use `-u qncept_erp_suite` when upgrading the suite man
 - Standard Odoo modules remain the source of truth for core business logic, access rules, accounting behavior and workflows.
 - This addon is an installation bundle; it does not fork or duplicate standard Odoo models.
 - The `account` dependency is Odoo's community Invoicing & Payments application. Do not interpret this bundle as a complete statutory accounting or finance implementation; validate the exact general-ledger, reporting and localization requirements against the chosen Odoo edition.
-- Payroll, attendance, leave, recruitment and other HR lifecycle functions are not included just because `hr` is installed; add the matching Odoo applications only after scope and edition compatibility are confirmed.
+- The suite includes attendance, time off, expenses, recruitment and timesheets through their standard Odoo applications. Payroll is not included and requires a separately selected implementation/edition.
 - Country-specific tax, e-invoicing and statutory localization must be configured against the actual legal entity and jurisdiction before production use.
 - Custom Qncept dashboards, approval workflows, reports, integrations and extensions are separate implementation work and are not claimed as complete by this bundle.
