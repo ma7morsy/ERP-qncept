@@ -5,7 +5,7 @@
     "category": "Administration",
     "author": "Qncept",
     "license": "LGPL-3",
-    "depends": ["sales_team", "account", "purchase", "stock", "hr", "hr_holidays"],
+    "depends": ["sales_team", "account", "purchase", "stock", "hr", "hr_holidays", "project"],
     "data": ["security/qncept_groups.xml"],
     "installable": True,
     "application": False,

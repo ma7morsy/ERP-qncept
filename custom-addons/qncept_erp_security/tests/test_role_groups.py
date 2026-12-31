@@ -17,6 +17,7 @@ class TestQnceptRoleGroups(TransactionCase):
                 "hr.group_hr_user",
                 "hr_holidays.group_hr_holidays_user",
             ],
+            "group_qncept_project_manager": ["project.group_project_manager"],
         }
         system_group = self.env.ref("base.group_system")
 
