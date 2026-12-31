@@ -148,12 +148,10 @@ class TestQnceptRoleGroups(TransactionCase):
         })
         user = self._create_role_user("qncept-sales-private-read-test", "group_qncept_sales_user")
         employee_as_sales = self.env["hr.employee"].with_user(user).browse(employee.id)
-        with self.assertRaises(AccessError):
-            employee_as_sales.read(["private_email"])
-        with self.assertRaises(AccessError):
-            employee_as_sales.read(["private_phone"])
-        with self.assertRaises(AccessError):
-            employee_as_sales.read(["birthday"])
+        for field_name in ("private_email", "private_phone", "birthday"):
+            with self.subTest(field=field_name):
+                with self.assertRaises(AccessError):
+                    employee_as_sales.read([field_name])
 
     def test_purchase_user_has_purchase_bill_model_access(self):
         user = self._create_role_user("qncept-purchase-bill-access-test", "group_qncept_purchase_user")
@@ -164,6 +162,7 @@ class TestQnceptRoleGroups(TransactionCase):
         user = self._create_role_user("qncept-hr-recruitment-access-test", "group_qncept_hr_officer")
         can_create_applicant = self.env["hr.applicant"].with_user(user).browse().has_access("create")
         self.assertFalse(can_create_applicant, "HR Officer must not receive recruitment officer create access")
+
     def test_sales_user_crm_visibility_is_owner_scoped_and_manager_sees_all(self):
         owner = self._create_role_user("qncept-crm-owner-test", "group_qncept_sales_user")
         viewer = self._create_role_user("qncept-crm-viewer-test", "group_qncept_sales_user")
@@ -234,6 +233,7 @@ class TestQnceptRoleGroups(TransactionCase):
         order_as_viewer = self.env["sale.order"].with_user(viewer).browse(order.id)
         with self.assertRaises(AccessError):
             order_as_viewer.write({"client_order_ref": "unauthorized"})
+
     def test_sales_team_membership_does_not_expand_own_document_visibility(self):
         owner = self._create_role_user("qncept-team-owner-test", "group_qncept_sales_user")
         teammate = self._create_role_user("qncept-team-viewer-test", "group_qncept_sales_user")
@@ -268,6 +268,7 @@ class TestQnceptRoleGroups(TransactionCase):
             0,
             "Shared sales-team membership must not expose another user's assigned sales order",
         )
+
     def test_sales_manager_cannot_see_crm_or_sales_orders_outside_allowed_companies(self):
         company_a = self.env["res.company"].create({"name": "Qncept Sales Company A"})
         company_b = self.env["res.company"].create({"name": "Qncept Sales Company B"})
@@ -295,16 +296,8 @@ class TestQnceptRoleGroups(TransactionCase):
         })
         crm = self.env["crm.lead"].with_user(manager).with_context(allowed_company_ids=[company_a.id])
         orders = self.env["sale.order"].with_user(manager).with_context(allowed_company_ids=[company_a.id])
-        self.assertEqual(
-            crm.search_count([("id", "=", external_lead.id)]),
-            0,
-            "Sales Manager must not see CRM records belonging to a disallowed company",
-        )
-        self.assertEqual(
-            orders.search_count([("id", "=", external_order.id)]),
-            0,
-            "Sales Manager must not see sales orders belonging to a disallowed company",
-        )
+        self.assertEqual(crm.search_count([("id", "=", external_lead.id)]), 0)
+        self.assertEqual(orders.search_count([("id", "=", external_order.id)]), 0)
 
     def test_sales_manager_cannot_modify_sales_order_outside_allowed_companies(self):
         company_a = self.env["res.company"].create({"name": "Qncept Sales Write Company A"})
@@ -357,11 +350,7 @@ class TestQnceptRoleGroups(TransactionCase):
                 PurchaseOrder = self.env["purchase.order"].with_user(user).with_context(
                     allowed_company_ids=[company_a.id]
                 )
-                self.assertEqual(
-                    PurchaseOrder.search_count([("id", "=", external_order.id)]),
-                    0,
-                    "Purchase roles must not see orders belonging to a disallowed company",
-                )
+                self.assertEqual(PurchaseOrder.search_count([("id", "=", external_order.id)]), 0)
                 with self.assertRaises(AccessError):
                     PurchaseOrder.browse(external_order.id).write({
                         "origin": "unauthorized cross-company update",
@@ -371,10 +360,17 @@ class TestQnceptRoleGroups(TransactionCase):
         company_a = self.env["res.company"].create({"name": "Qncept Finance Company A"})
         company_b = self.env["res.company"].create({"name": "Qncept Finance Company B"})
         partner = self.env["res.partner"].create({"name": "Qncept External Finance Customer"})
+        journal = self.env["account.journal"].create({
+            "name": "Qncept Company B Sales",
+            "code": "QCBSA",
+            "type": "sale",
+            "company_id": company_b.id,
+        })
         external_invoice = self.env["account.move"].create({
             "move_type": "out_invoice",
             "partner_id": partner.id,
             "company_id": company_b.id,
+            "journal_id": journal.id,
         })
         employee_group = self.env.ref("base.group_user")
         for role_xmlid, login in (

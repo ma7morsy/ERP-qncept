@@ -17,7 +17,7 @@ These role bundles do not replace Odoo ACLs or record rules. They do not create 
 | Purchase Manager | Qncept / Purchase Manager | Confirm PO approval authority and thresholds |
 | Inventory Operator | Qncept / Inventory User | Configure warehouse/location scope and operation types |
 | Inventory Manager | Qncept / Inventory Manager | Confirm stock configuration and valuation privileges |
-| HR Officer | Qncept / HR Officer | Confirm employee privacy, attendance, leave, expenses and recruitment scope |
+| HR Officer | Qncept / HR Officer | Confirm employee privacy, attendance, expenses and recruitment scope |
 | Project Manager | Qncept / Project Manager | Review project-wide visibility, task administration, stages and reporting access before assignment |
 | Employee / Portal User | No Qncept bundle yet | Configure standard employee self-service and portal ownership separately |
 
@@ -37,7 +37,7 @@ These role bundles do not replace Odoo ACLs or record rules. They do not create 
 ## Security rules and release gates
 
 1. **Least privilege:** grant only the minimum Qncept role group required. Avoid assigning multiple business roles without reviewing their combined implied permissions.
-2. **Company isolation:** Odoo standard multi-company rules remain in force. An automated negative test confirms a Project Manager limited to Company A cannot create a project in Company B. Cross-company read/write behavior and other roles still require dedicated negative tests.
+2. **Company isolation:** Odoo standard multi-company rules remain in force. Automated negative tests cover Project Manager project access, Sales Manager CRM/Sales access, Purchase User/Manager purchase-order access, and Finance User/Manager accounting-move access for users limited to Company A.
 3. **Ownership/team scope:** test salesperson and team visibility on leads, opportunities, quotations and orders.
 4. **Finance segregation:** separate invoice/bill entry, payment registration, reconciliation and configuration privileges according to the approved control model.
 5. **Purchasing segregation:** separate purchase request initiation, approval and PO confirmation where required.
@@ -61,6 +61,7 @@ The CI suite checks both group membership and model-level access:
 - Inventory User cannot create chart-of-account records at model level.
 - Finance User has model-level create access for the standard invoicing workflow.
 - Project Manager cannot create a project in a company outside the user's allowed-company set.
+- Finance User and Finance Manager cannot read or modify accounting moves belonging to a company outside their allowed-company set.
 
 Model-level ACL checks do not prove record-rule isolation or end-to-end workflow approval behavior.
 
