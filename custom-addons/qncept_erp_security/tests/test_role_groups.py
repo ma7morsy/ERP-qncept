@@ -85,3 +85,13 @@ class TestQnceptRoleGroups(TransactionCase):
         self.assertEqual(project.company_id, company_a)
         with self.assertRaises(AccessError):
             project_model.create({"name": "Unauthorized project in Company B", "company_id": company_b.id})
+
+    def test_purchase_user_has_purchase_bill_model_access(self):
+        user = self._create_role_user("qncept-purchase-bill-access-test", "group_qncept_purchase_user")
+        can_create_move = self.env["account.move"].with_user(user).browse().has_access("create")
+        self.assertTrue(can_create_move, "Purchase User needs model-level access for the standard vendor bill workflow")
+
+    def test_hr_officer_cannot_create_recruitment_applicants(self):
+        user = self._create_role_user("qncept-hr-recruitment-access-test", "group_qncept_hr_officer")
+        can_create_applicant = self.env["hr.applicant"].with_user(user).browse().has_access("create")
+        self.assertFalse(can_create_applicant, "HR Officer must not receive recruitment officer create access")
