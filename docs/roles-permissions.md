@@ -59,4 +59,6 @@ The Project Manager bundle uses Odoo's standard Project Administrator group. Thi
 
 ## Acceptance
 
-The Finance User role maps to Odoo's Invoicing group rather than its broader Full Accounting Features group. The Finance Manager role maps to Odoo's Accounting Administrator group and therefore carries configuration privileges.\n\nThe group bundle is an initial implementation, not production security sign-off. Confirm job titles, approval limits, company structure, data visibility and segregation-of-duties requirements with Qncept. Run positive and negative access tests for every role before assigning these groups in production.
+The Finance User role maps to Odoo's Invoicing group rather than its broader Full Accounting Features group. The Finance Manager role maps to Odoo's Accounting Administrator group and therefore carries configuration privileges.
+
+The group bundle is an initial implementation, not production security sign-off. Confirm job titles, approval limits, company structure, data visibility and segregation-of-duties requirements with Qncept. Run positive and negative access tests for every role before assigning these groups in production.
