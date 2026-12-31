@@ -250,3 +250,39 @@ html, body, .o_web_client, .o_action_manager, .o_action, .o_content {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* QNCEPT identity: use the complete supplied wordmark in the application shell. */
+.o_main_navbar .o_menu_brand {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  width: 148px;
+  min-width: 148px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 !important;
+  overflow: hidden;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  background-color: transparent !important;
+  background-image: url("/qncept_erp_theme/static/src/img/qncept-logo-dark.svg") !important;
+  background-repeat: no-repeat !important;
+  background-position: left center !important;
+  background-size: 132px auto !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.o_main_navbar .o_menu_brand::before,
+.o_main_navbar .o_menu_brand::after {
+  content: none !important;
+}
+@media (max-width: 767.98px) {
+  .o_main_navbar .o_menu_brand {
+    width: 42px;
+    min-width: 42px;
+    background-position: center !important;
+    background-size: 32px auto !important;
+  }
+}
