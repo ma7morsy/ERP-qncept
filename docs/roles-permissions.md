@@ -11,7 +11,7 @@ These role bundles do not replace Odoo ACLs or record rules. They do not create 
 | ERP Administrator | Standard Odoo System Administrator only | Separate named admin accounts; no operational role should imply technical administration |
 | Sales Representative | Qncept / Sales User | Confirm sales team and own-document visibility; customer invoice visibility is not bundled |
 | Sales Manager | Qncept / Sales Manager | Confirm team scope and discount approvals |
-| Finance User | Qncept / Finance User | Configure invoice/bill duties, payment access and reconciliation separation |
+| Finance User | Qncept / Finance User (Odoo Invoicing) | Odoo Invoicing grants invoice, refund and payment operations; define payment and reconciliation separation |
 | Finance Manager | Qncept / Finance Manager | Validate posting, payment and accounting configuration boundaries |
 | Purchase Officer | Qncept / Purchase User | Configure request/approval separation and company scope |
 | Purchase Manager | Qncept / Purchase Manager | Confirm PO approval authority and thresholds |
@@ -25,7 +25,7 @@ These role bundles do not replace Odoo ACLs or record rules. They do not create 
 
 - Sales User → sales_team.group_sale_salesman
 - Sales Manager → sales_team.group_sale_manager
-- Finance User → account.group_account_user
+- Finance User → account.group_account_invoice
 - Finance Manager → account.group_account_manager
 - Purchase User → purchase.group_purchase_user
 - Purchase Manager → purchase.group_purchase_manager
@@ -59,4 +59,4 @@ The Project Manager bundle uses Odoo's standard Project Administrator group. Thi
 
 ## Acceptance
 
-The group bundle is an initial implementation, not production security sign-off. Confirm job titles, approval limits, company structure, data visibility and segregation-of-duties requirements with Qncept. Run positive and negative access tests for every role before assigning these groups in production.
+The Finance User role maps to Odoo's Invoicing group rather than its broader Full Accounting Features group. The Finance Manager role maps to Odoo's Accounting Administrator group and therefore carries configuration privileges.\n\nThe group bundle is an initial implementation, not production security sign-off. Confirm job titles, approval limits, company structure, data visibility and segregation-of-duties requirements with Qncept. Run positive and negative access tests for every role before assigning these groups in production.

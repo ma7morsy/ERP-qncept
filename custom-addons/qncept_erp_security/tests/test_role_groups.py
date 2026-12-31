@@ -8,7 +8,7 @@ class TestQnceptRoleGroups(TransactionCase):
         mappings = {
             "group_qncept_sales_user": ["sales_team.group_sale_salesman"],
             "group_qncept_sales_manager": ["sales_team.group_sale_manager"],
-            "group_qncept_finance_user": ["account.group_account_user"],
+            "group_qncept_finance_user": ["account.group_account_invoice"],
             "group_qncept_finance_manager": ["account.group_account_manager"],
             "group_qncept_purchase_user": ["purchase.group_purchase_user"],
             "group_qncept_purchase_manager": ["purchase.group_purchase_manager"],
@@ -34,6 +34,11 @@ class TestQnceptRoleGroups(TransactionCase):
             "email": f"{login}@example.com",
             "group_ids": [(6, 0, [employee_group.id, role.id])],
         })
+
+    def test_finance_user_can_create_customer_invoices(self):
+        user = self._create_role_user("qncept-finance-access-test", "group_qncept_finance_user")
+        can_create_move = self.env["account.move"].with_user(user).browse().has_access("create")
+        self.assertTrue(can_create_move, "Finance User must receive Odoo's Invoicing access")
 
     def test_sales_user_cannot_create_accounting_entries(self):
         user = self._create_role_user("qncept-sales-access-test", "group_qncept_sales_user")
