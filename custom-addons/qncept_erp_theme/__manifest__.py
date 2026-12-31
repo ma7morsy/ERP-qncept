@@ -3,6 +3,7 @@
     "summary": "Qncept-branded backend theme and shared frontend design system for Odoo 20",
     "version": "20.0.1.1.0",
     "category": "Themes/Backend",
+    "author": "Qncept",
     "license": "LGPL-3",
     "depends": ["web"],
     "data": [],
