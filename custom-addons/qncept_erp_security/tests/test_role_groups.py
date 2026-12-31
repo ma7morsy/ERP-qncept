@@ -37,16 +37,12 @@ class TestQnceptRoleGroups(TransactionCase):
 
     def test_sales_user_cannot_create_accounting_entries(self):
         user = self._create_role_user("qncept-sales-access-test", "group_qncept_sales_user")
-        can_create_move = self.env["account.move"].with_user(user).check_access_rights(
-            "create", raise_exception=False
-        )
+        can_create_move = self.env["account.move"].with_user(user).browse().has_access("create")
         self.assertFalse(can_create_move, "Sales User must not receive accounting entry creation access")
 
     def test_inventory_user_cannot_create_chart_of_accounts_records(self):
         user = self._create_role_user("qncept-inventory-access-test", "group_qncept_inventory_user")
-        can_create_account = self.env["account.account"].with_user(user).check_access_rights(
-            "create", raise_exception=False
-        )
+        can_create_account = self.env["account.account"].with_user(user).browse().has_access("create")
         self.assertFalse(can_create_account, "Inventory User must not receive chart of accounts configuration access")
 
     def test_project_manager_cannot_create_project_outside_allowed_companies(self):
