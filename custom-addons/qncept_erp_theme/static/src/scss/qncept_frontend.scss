@@ -286,3 +286,90 @@ html, body, .o_web_client, .o_action_manager, .o_action, .o_content {
     background-size: 32px auto !important;
   }
 }
+
+
+/* QNCEPT Apps catalog — scoped to Odoo module cards only. */
+.o_kanban_view:has(.o_module_icon) {
+  padding: 8px 12px 20px;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(169, 155, 255, .12), transparent 32%),
+    var(--qncept-bg) !important;
+
+  .o_kanban_record:has(.o_module_icon) {
+    min-height: 112px;
+    padding: 14px 15px !important;
+    margin: 0 0 12px;
+    border: 1px solid #e8e5f5 !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,.97) !important;
+    box-shadow: 0 3px 12px rgba(20,18,65,.035);
+    transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+
+    &:hover {
+      border-color: #c9c0ff !important;
+      box-shadow: 0 10px 24px rgba(50,35,130,.09);
+      transform: translateY(-1px);
+    }
+    .o_module_icon {
+      width: 48px !important;
+      height: 48px !important;
+      object-fit: contain;
+      border-radius: 11px;
+    }
+    .o_kanban_record_title, strong, .fw-bold {
+      color: var(--qncept-ink);
+      font-weight: 700;
+    }
+    .text-muted, small { color: #68708f !important; }
+    .btn {
+      min-height: 30px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px !important;
+    }
+    .btn-primary {
+      color: #fff !important;
+      background: var(--qncept-violet) !important;
+      border-color: var(--qncept-violet) !important;
+    }
+    .btn-info, .btn-success {
+      color: #fff !important;
+      background: #0f9fa8 !important;
+      border-color: #0f9fa8 !important;
+    }
+    .btn-secondary, .btn-light {
+      color: #312b65 !important;
+      background: #f4f1ff !important;
+      border: 1px solid #e3defc !important;
+    }
+  }
+}
+
+/* App catalog filter rail and category navigation. */
+.o_action:has(.o_kanban_view .o_module_icon) {
+  .o_control_panel {
+    margin: 10px 14px 8px;
+    border-radius: 14px !important;
+  }
+  .o_control_panel .o_searchview {
+    min-height: 38px;
+    border-radius: 999px !important;
+  }
+  .o_content:has(.o_module_icon) {
+    padding: 0 14px 14px;
+  }
+  .o_module_filter, .o_module_filter_sidebar, .o_apps_sidebar {
+    background: #f0eff8;
+    border-right: 1px solid #e4e0f2;
+  }
+}
+@media (max-width: 767.98px) {
+  .o_kanban_view:has(.o_module_icon) {
+    padding: 6px;
+    .o_kanban_record:has(.o_module_icon) {
+      min-height: 96px;
+      padding: 11px !important;
+    }
+  }
+}
