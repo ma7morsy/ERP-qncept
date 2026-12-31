@@ -38,3 +38,7 @@ The Compose stack uses the official `odoo:20.0` container image. The Git submodu
 ## Qncept ERP Suite
 
 The curated first-release application bundle is `qncept_erp_suite`. It installs Odoo standard applications for Contacts, Accounting, CRM, Sales, Purchasing, Inventory, HR and Projects, plus the Qncept backend theme. See [the suite addon README](custom-addons/qncept_erp_suite/README.md) for the included modules and implementation boundaries. Custom dashboards, approvals, reports, integrations and jurisdiction-specific localization remain separate work items.
+
+## Functional scope
+
+See [the Qncept ERP functional baseline](docs/functional-scope.md) for installed application coverage, cross-application flows, explicit exclusions and release acceptance gates.
