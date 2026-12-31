@@ -50,16 +50,26 @@ The Project Manager bundle uses Odoo's standard Project Administrator group. Thi
 
 ## Automated role-boundary tests
 
-The CI suite verifies that Purchase User receives the standard Purchase User group but not Purchase Administrator, and that HR Officer receives employee and time-off officer access without attendance officer, expense approver or recruitment interviewer/officer roles. These checks validate group boundaries; they do not replace model-level record-rule and workflow tests.
+The CI suite checks both group membership and model-level access:
 
-## Required negative tests
+- Purchase User receives the standard Purchase User group, not Purchase Administrator, and has model-level create access on accounting moves for the standard vendor-bill workflow. This does not validate bill approval, posting, or company/record-rule scope.
+- HR Officer receives employee and time-off officer access without attendance officer, expense approver, or recruitment interviewer/officer groups. The HR Officer cannot create recruitment applicants at model level; private employee field and record visibility still require dedicated tests.
+- Sales User cannot create accounting moves at model level.
+- Inventory User cannot create chart-of-account records at model level.
+- Finance User has model-level create access for the standard invoicing workflow.
+- Project Manager cannot create a project in a company outside the user's allowed-company set.
 
-- Sales user cannot create or post vendor bills.
-- Inventory operator cannot change accounting configuration.
-- Purchase officer cannot approve their own purchase when an approval separation is required.
-- Non-HR user cannot read private employee fields.
-- User cannot access records belonging to a company outside their permitted company set (the Project Manager project-creation case is covered; read/write cases remain outstanding).
-- Portal user cannot access backend menus or records outside their portal ownership.
+Model-level ACL checks do not prove record-rule isolation or end-to-end workflow approval behavior.
+
+## Remaining security validation
+
+- Test salesperson/team ownership and cross-company visibility for leads, opportunities, quotations and orders.
+- Test purchase approval separation and whether a requester can approve their own purchase, if the approved policy requires separation.
+- Test non-HR access to private employee fields and HR documents.
+- Test cross-company read/write boundaries for each relevant business role, not only Project Manager project creation.
+- Test portal/backend isolation and portal record ownership.
+- Validate Finance User/Manager posting, payment, reconciliation and configuration boundaries against the approved finance control model.
+- Validate Inventory warehouse/location scope and sensitive stock configuration actions.
 
 ## Acceptance
 
