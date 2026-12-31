@@ -57,7 +57,7 @@ The CI suite checks both group membership and model-level access:
 - Sales User cannot create accounting moves at model level.
 - Sales User CRM visibility is owner-scoped for assigned leads and opportunities; unassigned CRM records remain visible under Odoo's standard rule. Sales Manager can see records assigned to another salesperson.
 - Sales User cannot modify another salesperson's assigned CRM record or sales order; Sales Manager can see another salesperson's sales order.
-- Sales order visibility is owner-scoped for assigned orders. These tests use separate salesperson users and do not yet establish team-based visibility or cross-company behavior.
+- Sales order visibility is owner-scoped for assigned orders. A separate test confirms that membership in the same Sales Team does not, by itself, expose another salesperson's assigned CRM lead or sales order under Odoo's standard rules. Team-wide sharing would need an explicit policy and dedicated implementation.
 - Inventory User cannot create chart-of-account records at model level.
 - Finance User has model-level create access for the standard invoicing workflow.
 - Project Manager cannot create a project in a company outside the user's allowed-company set.
@@ -66,7 +66,7 @@ Model-level ACL checks do not prove record-rule isolation or end-to-end workflow
 
 ## Remaining security validation
 
-- Test salesperson/team ownership and cross-company visibility for leads, opportunities, quotations and orders. Current automated tests cover salesperson ownership, but not team-based sharing or cross-company combinations.
+- Test cross-company visibility for leads, opportunities, quotations and orders. Current automated tests cover salesperson ownership and confirm that shared team membership alone does not grant peer-record visibility; cross-company combinations remain outstanding.
 - Test purchase approval separation and whether a requester can approve their own purchase, if the approved policy requires separation.
 - Test non-HR access to private employee fields and HR documents.
 - Test cross-company read/write boundaries for each relevant business role, not only Project Manager project creation.

@@ -234,3 +234,37 @@ class TestQnceptRoleGroups(TransactionCase):
         order_as_viewer = self.env["sale.order"].with_user(viewer).browse(order.id)
         with self.assertRaises(AccessError):
             order_as_viewer.write({"client_order_ref": "unauthorized"})
+    def test_sales_team_membership_does_not_expand_own_document_visibility(self):
+        owner = self._create_role_user("qncept-team-owner-test", "group_qncept_sales_user")
+        teammate = self._create_role_user("qncept-team-viewer-test", "group_qncept_sales_user")
+        team = self.env["crm.team"].create({
+            "name": "Qncept Shared Sales Team",
+            "user_id": owner.id,
+            "member_ids": [(6, 0, [owner.id, teammate.id])],
+        })
+        lead = self.env["crm.lead"].create({
+            "name": "Teammate-owned lead",
+            "type": "lead",
+            "user_id": owner.id,
+            "team_id": team.id,
+            "company_id": self.env.company.id,
+        })
+        partner = self.env["res.partner"].create({"name": "Qncept Team Order Customer"})
+        order = self.env["sale.order"].create({
+            "partner_id": partner.id,
+            "user_id": owner.id,
+            "team_id": team.id,
+            "company_id": self.env.company.id,
+        })
+        crm_as_teammate = self.env["crm.lead"].with_user(teammate)
+        orders_as_teammate = self.env["sale.order"].with_user(teammate)
+        self.assertEqual(
+            crm_as_teammate.search_count([("id", "=", lead.id)]),
+            0,
+            "Shared sales-team membership must not expose another user's assigned CRM record",
+        )
+        self.assertEqual(
+            orders_as_teammate.search_count([("id", "=", order.id)]),
+            0,
+            "Shared sales-team membership must not expose another user's assigned sales order",
+        )
