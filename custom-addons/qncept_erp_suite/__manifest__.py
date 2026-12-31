@@ -1,7 +1,7 @@
 {
     "name": "Qncept ERP Suite",
     "summary": "Installs the core Odoo business applications selected for Qncept ERP",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Productivity",
     "author": "Qncept",
     "license": "LGPL-3",
@@ -14,6 +14,11 @@
         "purchase",
         "stock",
         "hr",
+        "hr_attendance",
+        "hr_holidays",
+        "hr_expense",
+        "hr_recruitment",
+        "hr_timesheet",
         "project"
     ],
     "data": [],
