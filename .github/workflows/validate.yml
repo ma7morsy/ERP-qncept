@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# Cancel obsolete runs for the same PR when newer commits are pushed.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   static-validation:
     name: Static repository validation
