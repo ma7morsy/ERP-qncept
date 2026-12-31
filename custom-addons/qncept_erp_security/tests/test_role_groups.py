@@ -399,3 +399,46 @@ class TestQnceptRoleGroups(TransactionCase):
                     Move.browse(external_invoice.id).write({
                         "ref": "unauthorized cross-company update",
                     })
+
+
+    def test_inventory_roles_cannot_access_stock_pickings_outside_allowed_companies(self):
+        company_a = self.env["res.company"].create({"name": "Qncept Inventory Company A"})
+        company_b = self.env["res.company"].create({"name": "Qncept Inventory Company B"})
+        warehouse_b = self.env["stock.warehouse"].with_company(company_b).create({
+            "name": "Qncept Company B Warehouse",
+            "code": "QCB",
+            "company_id": company_b.id,
+        })
+        external_picking = self.env["stock.picking"].create({
+            "picking_type_id": warehouse_b.out_type_id.id,
+            "location_id": warehouse_b.lot_stock_id.id,
+            "location_dest_id": warehouse_b.wh_output_stock_loc_id.id,
+            "company_id": company_b.id,
+        })
+        employee_group = self.env.ref("base.group_user")
+        for role_xmlid, login in (
+            ("group_qncept_inventory_user", "qncept-inventory-user-company-a"),
+            ("group_qncept_inventory_manager", "qncept-inventory-manager-company-a"),
+        ):
+            with self.subTest(role=role_xmlid):
+                role = self.env.ref(f"qncept_erp_security.{role_xmlid}")
+                user = self.env["res.users"].with_context(no_reset_password=True).create({
+                    "name": login,
+                    "login": login,
+                    "email": f"{login}@example.com",
+                    "company_id": company_a.id,
+                    "company_ids": [(6, 0, [company_a.id])],
+                    "group_ids": [(6, 0, [employee_group.id, role.id])],
+                })
+                Picking = self.env["stock.picking"].with_user(user).with_context(
+                    allowed_company_ids=[company_a.id]
+                )
+                self.assertEqual(
+                    Picking.search_count([("id", "=", external_picking.id)]),
+                    0,
+                    "Inventory roles must not see stock pickings from a disallowed company",
+                )
+                with self.assertRaises(AccessError):
+                    Picking.browse(external_picking.id).write({
+                        "origin": "unauthorized cross-company stock update",
+                    })
