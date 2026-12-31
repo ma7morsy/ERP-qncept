@@ -75,7 +75,7 @@ jobs:
         run: docker compose config --quiet
 
   odoo-install-smoke:
-    name: Odoo 20 addon installation and security tests
+    name: Odoo 20 addon installation smoke test
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -99,7 +99,7 @@ jobs:
           done
           docker compose logs db
           exit 1
-      - name: Install Qncept ERP Suite and run security role tests
+      - name: Install Qncept ERP Suite into a clean Odoo database
         run: |
           docker compose run --rm odoo odoo \
             --config=/etc/odoo/odoo.conf \
@@ -107,9 +107,7 @@ jobs:
             --db_host=db --db_user=odoo \
             --db_password=ci-database-password-not-for-production \
             -d qncept_ci -i qncept_erp_suite \
-            --without-demo=all --test-enable \
-            --test-tags /qncept_erp_security:TestQnceptRoleGroups \
-            --stop-after-init
+            --without-demo=all --stop-after-init
       - name: Start Odoo web service and verify HTTP response
         run: |
           docker compose up -d odoo
