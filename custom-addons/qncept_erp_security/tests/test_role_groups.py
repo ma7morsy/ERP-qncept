@@ -86,6 +86,35 @@ class TestQnceptRoleGroups(TransactionCase):
         with self.assertRaises(AccessError):
             project_model.create({"name": "Unauthorized project in Company B", "company_id": company_b.id})
 
+    def test_project_manager_cannot_read_project_outside_allowed_companies(self):
+        company_a = self.env["res.company"].create({"name": "Qncept Read Company A"})
+        company_b = self.env["res.company"].create({"name": "Qncept Read Company B"})
+        external_project = self.env["project.project"].create({
+            "name": "Private Company B Project",
+            "company_id": company_b.id,
+        })
+        employee_group = self.env.ref("base.group_user")
+        project_manager_role = self.env.ref("qncept_erp_security.group_qncept_project_manager")
+        user = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Qncept Project Reader A",
+            "login": "qncept-project-reader-company-a",
+            "email": "qncept-project-reader-a@example.com",
+            "company_id": company_a.id,
+            "company_ids": [(6, 0, [company_a.id])],
+            "group_ids": [(6, 0, [employee_group.id, project_manager_role.id])],
+        })
+        visible_count = self.env["project.project"].with_user(user).with_context(
+            allowed_company_ids=[company_a.id]
+        ).search_count([("id", "=", external_project.id)])
+        self.assertEqual(visible_count, 0, "Project Manager must not see projects outside allowed companies")
+
+    def test_sales_user_cannot_discover_private_employee_fields(self):
+        user = self._create_role_user("qncept-sales-hr-privacy-test", "group_qncept_sales_user")
+        visible_fields = self.env["hr.employee"].with_user(user).fields_get(["private_email", "private_phone", "birthday"])
+        self.assertNotIn("private_email", visible_fields)
+        self.assertNotIn("private_phone", visible_fields)
+        self.assertNotIn("birthday", visible_fields)
+
     def test_purchase_user_has_purchase_bill_model_access(self):
         user = self._create_role_user("qncept-purchase-bill-access-test", "group_qncept_purchase_user")
         can_create_move = self.env["account.move"].with_user(user).browse().has_access("create")
