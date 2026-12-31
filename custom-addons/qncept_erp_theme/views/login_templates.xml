@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="qncept_login_layout" inherit_id="web.login_layout" name="QNCEPT Login Layout">
+        <xpath expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' o_database_list ')]" position="attributes">
+            <attribute name="class" add="qncept_login_card shadow-lg" separator=" "/>
+        </xpath>
+        <xpath expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' card-body ')]/t[@t-out='0']" position="before">
+            <div class="qncept-login-brand text-center">
+                <img src="/qncept_erp_theme/static/src/img/qncept-brand-light.svg"
+                     alt="QNCEPT" class="qncept-login-logo"/>
+                <div class="qncept-login-product">ERP</div>
+                <p class="qncept-login-tagline">One platform. Complete business control.</p>
+            </div>
+        </xpath>
+        <xpath expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' card-body ')]/div[contains(@class, 'border-top')]" position="replace">
+            <div class="qncept-login-footer text-center">
+                <span>Secure business workspace</span>
+            </div>
+        </xpath>
+    </template>
+</odoo>

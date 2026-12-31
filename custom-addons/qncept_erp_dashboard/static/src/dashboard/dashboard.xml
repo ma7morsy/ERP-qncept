@@ -4,31 +4,44 @@
         <main class="o_qncept_dashboard">
             <header class="o_qncept_dashboard__header">
                 <div>
-                    <h1>Qncept Overview</h1>
-                    <p>Operational snapshot based on records you are allowed to access.</p>
+                    <span class="o_qncept_dashboard__eyebrow">Qncept ERP / Workspace</span>
+                    <h1>Business Overview</h1>
+                    <p>A concise overview of the business records available to your account.</p>
                 </div>
-                <button type="button" class="btn btn-secondary" t-on-click="loadMetrics" t-att-disabled="state.loading">
-                    <i t-att-class="state.loading ? 'fa fa-refresh fa-spin me-1' : 'fa fa-refresh me-1'" role="img" aria-label="Refresh"/>
-                    Refresh
+                <button type="button" class="btn btn-primary" t-on-click="loadMetrics" t-att-disabled="state.loading">
+                    <i t-att-class="state.loading ? 'fa fa-refresh fa-spin me-2' : 'fa fa-refresh me-2'" role="img" aria-label="Refresh"/>
+                    Refresh data
                 </button>
             </header>
+
             <div t-if="state.loading" class="o_qncept_dashboard__loading" role="status">
-                Loading operational metrics…
+                <i class="fa fa-circle-o-notch fa-spin me-2" role="img" aria-label="Loading"/>
+                Loading business overview…
             </div>
+
             <div t-else="" class="o_qncept_dashboard__grid">
                 <t t-foreach="state.metrics" t-as="metric" t-key="metric.label">
                     <section class="o_qncept_metric">
-                        <span class="o_qncept_metric__label" t-esc="metric.label"/>
+                        <div class="o_qncept_metric__top">
+                            <span class="o_qncept_metric__label" t-esc="metric.label"/>
+                            <span class="o_qncept_metric__icon" aria-hidden="true">
+                                <i class="fa fa-chart-line"/>
+                            </span>
+                        </div>
                         <strong class="o_qncept_metric__value" t-esc="metric.value"/>
                         <small t-if="!metric.available">Not available for your access level</small>
+                        <small t-else="">Accessible records</small>
                     </section>
                 </t>
             </div>
+
             <p t-if="state.error" class="o_qncept_dashboard__notice" role="status">
                 No metrics are available for this account. Contact your ERP administrator to review access groups.
             </p>
+
             <footer class="o_qncept_dashboard__footer">
-                Counts reflect accessible records, not necessarily company-wide totals.
+                <i class="fa fa-info-circle" role="img" aria-label="Information"/>
+                Counts reflect records accessible to your account and may not represent company-wide totals.
             </footer>
         </main>
     </t>

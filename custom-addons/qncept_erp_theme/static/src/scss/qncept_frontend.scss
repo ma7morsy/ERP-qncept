@@ -1,0 +1,375 @@
+/* Qncept ERP 2026 frontend system — visual language based on the supplied dashboard prototype.
+   Presentation-only overrides; keep Odoo's native view structure and behavior intact. */
+:root {
+  --qncept-bg: #f8f7fd;
+  --qncept-card: #ffffff;
+  --qncept-ink: #0d1030;
+  --qncept-muted: #59608a;
+  --qncept-line: #eceafa;
+  --qncept-violet: #5b3df5;
+  --qncept-violet-hover: #4c2fe0;
+  --qncept-violet-soft: #ece9fe;
+  --qncept-nav: #09143a;
+  --qncept-success: #14803c;
+  --qncept-success-bg: #e3f6e8;
+  --qncept-danger: #c5203c;
+  --qncept-danger-bg: #fde5e9;
+  --qncept-info: #2563eb;
+  --qncept-radius-sm: 8px;
+  --qncept-radius-md: 12px;
+  --qncept-radius-lg: 16px;
+  --qncept-shadow: 0 8px 24px rgba(20, 18, 65, .055);
+}
+
+/* Application canvas and global typography */
+html, body, .o_web_client, .o_action_manager, .o_action, .o_content {
+  font-family: Roboto, Inter, "Segoe UI", Arial, sans-serif !important;
+  color: var(--qncept-ink);
+}
+.o_web_client, .o_action_manager, .o_action, .o_content,
+.o_form_view .o_form_sheet_bg {
+  background: var(--qncept-bg) !important;
+}
+.o_content { padding: 0 18px 18px; }
+
+/* Main navigation: navy shell, violet active states, clear menu hierarchy */
+.o_main_navbar {
+  min-height: 58px;
+  padding-inline: 14px;
+  background: var(--qncept-nav) !important;
+  border: 0 !important;
+  box-shadow: 0 4px 18px rgba(9, 20, 58, .12);
+}
+.o_main_navbar .o_menu_brand {
+  min-height: 42px;
+  padding-inline: 42px 14px !important;
+  border: 1px solid rgba(169, 155, 255, .2);
+  border-radius: 10px;
+  color: #fff !important;
+  font-weight: 700;
+  background-color: rgba(91, 61, 245, .16) !important;
+  background-image: url("/qncept_erp_theme/static/src/img/qncept-mark-white.svg");
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  background-size: 26px;
+}
+.o_main_navbar .o_menu_sections .dropdown-toggle,
+.o_main_navbar .o_menu_sections .o_nav_entry,
+.o_main_navbar .o_menu_systray > * {
+  color: #dfe2f5 !important;
+  border-radius: 9px !important;
+}
+.o_main_navbar .o_menu_sections .dropdown-toggle:hover,
+.o_main_navbar .o_menu_sections .o_nav_entry:hover,
+.o_main_navbar .o_menu_systray > *:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,.09) !important;
+}
+.o_main_navbar .o_menu_sections .o-dropdown.show > button,
+.o_main_navbar .o_menu_sections .o_nav_entry.active {
+  color: #fff !important;
+  background: linear-gradient(100deg, #7458ff, #4c2fe0) !important;
+}
+.o-dropdown--menu, .o_menu_sections .dropdown-menu, .o-mail-DiscussSystray-class {
+  border: 1px solid var(--qncept-line) !important;
+  border-radius: var(--qncept-radius-md) !important;
+  box-shadow: var(--qncept-shadow) !important;
+}
+.o-dropdown--menu .dropdown-item:hover,
+.o_menu_sections .dropdown-menu .dropdown-item:hover {
+  color: var(--qncept-violet) !important;
+  background: var(--qncept-violet-soft) !important;
+}
+
+/* Control panel, breadcrumbs, search and filters */
+.o_control_panel {
+  margin: 14px 18px 12px;
+  padding: 14px 18px;
+  background: var(--qncept-card) !important;
+  border: 1px solid var(--qncept-line) !important;
+  border-radius: var(--qncept-radius-md) !important;
+  box-shadow: 0 2px 10px rgba(20, 18, 65, .035);
+}
+.o_control_panel .breadcrumb,
+.o_control_panel .breadcrumb a,
+.o_control_panel .o_cp_title {
+  color: var(--qncept-ink);
+}
+.o_control_panel .breadcrumb a:hover { color: var(--qncept-violet); }
+.o_searchview {
+  border: 1px solid var(--qncept-line) !important;
+  border-radius: 10px !important;
+  background: var(--qncept-card);
+}
+.o_searchview:focus-within {
+  border-color: var(--qncept-violet) !important;
+  box-shadow: 0 0 0 3px rgba(91, 61, 245, .11) !important;
+}
+.o_searchview .o_searchview_facet {
+  border-radius: 7px;
+  background: var(--qncept-violet-soft);
+  color: var(--qncept-ink);
+}
+
+/* Buttons and form controls */
+.btn, button, .o_button {
+  border-radius: var(--qncept-radius-sm);
+}
+.btn-primary, .o_form_button_save {
+  color: #fff !important;
+  background: var(--qncept-violet) !important;
+  border-color: var(--qncept-violet) !important;
+  font-weight: 600;
+}
+.btn-primary:hover, .o_form_button_save:hover {
+  background: var(--qncept-violet-hover) !important;
+  border-color: var(--qncept-violet-hover) !important;
+}
+.btn-secondary {
+  color: var(--qncept-ink) !important;
+  background: var(--qncept-violet-soft) !important;
+  border-color: transparent !important;
+}
+.btn-secondary:hover { color: var(--qncept-violet) !important; }
+.form-control, .o_input, .o_field_widget input, .o_field_widget select,
+.o_field_widget textarea, .o-autocomplete--input {
+  color: var(--qncept-ink);
+  background-color: var(--qncept-card);
+  border-color: var(--qncept-line) !important;
+  border-radius: var(--qncept-radius-sm) !important;
+}
+.form-control:focus, .o_input:focus, .o_field_widget input:focus,
+.o_field_widget select:focus, .o_field_widget textarea:focus {
+  border-color: var(--qncept-violet) !important;
+  box-shadow: 0 0 0 3px rgba(91, 61, 245, .10) !important;
+}
+
+/* List/table views */
+.o_list_view .o_list_table {
+  background: var(--qncept-card);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.o_list_view .o_list_table thead,
+.o_list_view .o_list_table thead th {
+  color: #45466a;
+  background: #f1efff !important;
+  font-weight: 600;
+}
+.o_list_view .o_list_table th, .o_list_view .o_list_table td {
+  border-color: var(--qncept-line) !important;
+}
+.o_list_view .o_list_table tbody tr:nth-child(even) { background: #fcfbff; }
+.o_list_view .o_list_table tbody tr:hover > * { background: #f4f1ff !important; }
+.o_list_view .o_list_table tbody tr.o_selected_row > * { background: #ece9fe !important; }
+
+/* Form views and section hierarchy */
+.o_form_view .o_form_sheet {
+  max-width: 1200px;
+  padding: 24px 28px;
+  background: var(--qncept-card) !important;
+  border: 1px solid var(--qncept-line) !important;
+  border-radius: var(--qncept-radius-lg) !important;
+  box-shadow: 0 3px 16px rgba(20, 18, 65, .035);
+}
+.o_form_view .o_form_sheet_bg { padding: 14px 18px 24px; }
+.o_form_view .o_group .o_inner_group { row-gap: 12px; }
+.o_form_view .o_horizontal_separator {
+  color: var(--qncept-violet) !important;
+  border-bottom: 1px solid var(--qncept-line);
+  font-weight: 700;
+}
+.o_form_view .o_form_statusbar {
+  border-bottom: 1px solid var(--qncept-line);
+  background: var(--qncept-card);
+}
+.o_form_view .oe_title h1 { color: var(--qncept-ink); letter-spacing: -.02em; }
+
+/* Kanban, cards, activity and chatter */
+.o_kanban_view .o_kanban_record,
+.o_kanban_view .o_kanban_quick_create,
+.o_kanban_view .o_kanban_group {
+  border-radius: var(--qncept-radius-md) !important;
+}
+.o_kanban_view .o_kanban_record {
+  background: var(--qncept-card) !important;
+  border: 1px solid var(--qncept-line) !important;
+  box-shadow: 0 2px 8px rgba(20, 18, 65, .035);
+}
+.o_kanban_view .o_kanban_record:hover {
+  border-color: #c9c0ff !important;
+  box-shadow: var(--qncept-shadow);
+}
+.o-mail-Chatter, .o-mail-Composer, .o-mail-Activity {
+  border-color: var(--qncept-line) !important;
+}
+.o-mail-Composer { border-radius: var(--qncept-radius-md); }
+
+/* Dialogs, popovers, notifications and status chips */
+.modal-content, .o_dialog .modal-content {
+  overflow: hidden;
+  border: 1px solid var(--qncept-line) !important;
+  border-radius: var(--qncept-radius-lg) !important;
+  box-shadow: 0 18px 60px rgba(9, 20, 58, .18);
+}
+.modal-header, .modal-footer { border-color: var(--qncept-line) !important; }
+.badge, .o_tag, .o_field_badge {
+  border-radius: 7px !important;
+  font-weight: 600;
+}
+.o_notification {
+  border-radius: var(--qncept-radius-md) !important;
+  box-shadow: var(--qncept-shadow);
+}
+.o_pager, .o_cp_pager, .text-muted, .o_form_label {
+  color: var(--qncept-muted);
+}
+
+/* Accessibility and responsive layouts */
+.o_web_client :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--qncept-violet) !important;
+  outline-offset: 2px;
+}
+@media (max-width: 767.98px) {
+  .o_main_navbar { padding-inline: 6px; }
+  .o_main_navbar .o_menu_brand {
+    width: 42px; min-width: 42px; overflow: hidden;
+    padding: 0 !important; color: transparent !important;
+    background-position: center;
+  }
+  .o_control_panel { margin: 8px; padding: 10px; }
+  .o_content { padding: 0 8px 8px; }
+  .o_form_view .o_form_sheet { padding: 16px; }
+  .o_form_view .o_form_sheet_bg { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .o_web_client *, .o_web_client *::before, .o_web_client *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* QNCEPT identity: use the complete supplied wordmark in the application shell. */
+.o_main_navbar .o_menu_brand {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  width: 148px;
+  min-width: 148px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 !important;
+  overflow: hidden;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  background-color: transparent !important;
+  background-image: url("/qncept_erp_theme/static/src/img/qncept-logo-dark.svg") !important;
+  background-repeat: no-repeat !important;
+  background-position: left center !important;
+  background-size: 132px auto !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.o_main_navbar .o_menu_brand::before,
+.o_main_navbar .o_menu_brand::after {
+  content: none !important;
+}
+@media (max-width: 767.98px) {
+  .o_main_navbar .o_menu_brand {
+    width: 42px;
+    min-width: 42px;
+    background-position: center !important;
+    background-size: 32px auto !important;
+  }
+}
+
+
+/* QNCEPT Apps catalog — scoped to Odoo module cards only. */
+.o_kanban_view:has(.o_module_icon) {
+  padding: 8px 12px 20px;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(169, 155, 255, .12), transparent 32%),
+    var(--qncept-bg) !important;
+
+  .o_kanban_record:has(.o_module_icon) {
+    min-height: 112px;
+    padding: 14px 15px !important;
+    margin: 0 0 12px;
+    border: 1px solid #e8e5f5 !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,.97) !important;
+    box-shadow: 0 3px 12px rgba(20,18,65,.035);
+    transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+
+    &:hover {
+      border-color: #c9c0ff !important;
+      box-shadow: 0 10px 24px rgba(50,35,130,.09);
+      transform: translateY(-1px);
+    }
+    .o_module_icon {
+      width: 48px !important;
+      height: 48px !important;
+      object-fit: contain;
+      border-radius: 11px;
+    }
+    .o_kanban_record_title, strong, .fw-bold {
+      color: var(--qncept-ink);
+      font-weight: 700;
+    }
+    .text-muted, small { color: #68708f !important; }
+    .btn {
+      min-height: 30px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px !important;
+    }
+    .btn-primary {
+      color: #fff !important;
+      background: var(--qncept-violet) !important;
+      border-color: var(--qncept-violet) !important;
+    }
+    .btn-info, .btn-success {
+      color: #fff !important;
+      background: #0f9fa8 !important;
+      border-color: #0f9fa8 !important;
+    }
+    .btn-secondary, .btn-light {
+      color: #312b65 !important;
+      background: #f4f1ff !important;
+      border: 1px solid #e3defc !important;
+    }
+  }
+}
+
+/* App catalog filter rail and category navigation. */
+.o_action:has(.o_kanban_view .o_module_icon) {
+  .o_control_panel {
+    margin: 10px 14px 8px;
+    border-radius: 14px !important;
+  }
+  .o_control_panel .o_searchview {
+    min-height: 38px;
+    border-radius: 999px !important;
+  }
+  .o_content:has(.o_module_icon) {
+    padding: 0 14px 14px;
+  }
+  .o_module_filter, .o_module_filter_sidebar, .o_apps_sidebar {
+    background: #f0eff8;
+    border-right: 1px solid #e4e0f2;
+  }
+}
+@media (max-width: 767.98px) {
+  .o_kanban_view:has(.o_module_icon) {
+    padding: 6px;
+    .o_kanban_record:has(.o_module_icon) {
+      min-height: 96px;
+      padding: 11px !important;
+    }
+  }
+}

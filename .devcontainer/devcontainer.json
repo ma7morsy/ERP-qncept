@@ -1,0 +1,19 @@
+{
+  "name": "QNCEPT ERP (Odoo 20)",
+  "dockerComposeFile": [
+    "../docker-compose.yml",
+    "docker-compose.codespaces.yml"
+  ],
+  "service": "odoo",
+  "workspaceFolder": "/workspaces/ERP-qncept",
+  "initializeCommand": "bash .devcontainer/init-env.sh",
+  "forwardPorts": [8069],
+  "portsAttributes": {
+    "8069": {
+      "label": "QNCEPT ERP",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "shutdownAction": "stopCompose"
+}

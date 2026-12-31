@@ -1,12 +1,16 @@
-Qncept ERP design tokens
-Primary: #5C5CE7
-Primary strong: #4938D4
-Lavender: #A99BFF
-Navy: #0B1220
-Navy secondary: #1F2937
-Canvas: #F6F7FB
-Surface: #FFFFFF
-Border: #E5E7EB
-Text: #172033
-Muted: #6B7280
-Typography: Inter, Segoe UI, Roboto, Arial, sans-serif
+Qncept ERP frontend design tokens (2026)
+Canvas: #F8F7FD
+Surface / card: #FFFFFF
+Text / ink: #0D1030
+Muted text: #59608A
+Border: #ECEAFA
+Primary violet: #5B3DF5
+Primary hover: #4C2FE0
+Soft violet: #ECE9FE
+Navigation navy: #09143A
+Success: #14803C
+Success background: #E3F6E8
+Danger: #C5203C
+Danger background: #FDE5E9
+Typography: Roboto, Inter, Segoe UI, Arial, sans-serif
+Radii: 8px controls; 12px panels; 14-16px cards
