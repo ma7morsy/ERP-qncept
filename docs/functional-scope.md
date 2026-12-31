@@ -14,7 +14,12 @@ This document defines what the first installable suite contains and separates in
 | Sales | `sale_management` | Prepare quotations, confirm sales orders and hand off invoicing/delivery | No Qncept-specific pricing or approval matrix |
 | Purchasing | `purchase` | Create RFQs, confirm purchase orders and receive vendor bills | No custom multi-level purchase approval |
 | Inventory | `stock` | Configure warehouses/locations and process receipts, internal moves and deliveries | No custom barcode devices, WMS rules or costing policy |
-| Employees | `hr` | Maintain employee and department records | No payroll, attendance, leave or recruitment scope in this bundle |
+| Employees | `hr` | Maintain employee and department records | No payroll implementation |
+| Attendance | `hr_attendance` | Record employee check-in/check-out and attendance | Device integration and attendance policy configuration are not included |
+| Time Off | `hr_holidays` | Manage leave allocations and employee leave requests | Country-specific leave policy and approval rules need configuration |
+| Expenses | `hr_expense` | Submit and validate employee expenses | Custom approval limits, reimbursement integrations and policy controls are not included |
+| Recruitment | `hr_recruitment` | Manage job positions, applicants and recruitment stages | Custom hiring workflows and external job-board integrations are not included |
+| Timesheets | `hr_timesheet` | Record employee time against projects and tasks | Custom utilization/costing dashboards are not included |
 | Projects | `project` | Create projects, tasks, assign owners and track task progress | No custom timesheet, costing or portfolio dashboard |
 
 ## Cross-application flow
@@ -24,7 +29,8 @@ This document defines what the first installable suite contains and separates in
 3. A confirmed sales order can drive delivery operations through Inventory and invoicing through the installed Invoicing application.
 4. Purchasing manages vendor quotations and purchase orders; receipts are processed through Inventory and vendor bills through Invoicing.
 5. Projects track delivery work where the business process requires project/task management.
-6. Employees are maintained in the HR directory and can be assigned as owners where supported by the standard applications.
+6. Employees are maintained in the HR directory; attendance and leave are recorded through the standard HR apps.
+7. Employees submit expenses for validation and record project/task time through Timesheets.
 
 This is a standard-module baseline. Actual routes, required fields, taxes, accounting treatment and approval controls must be configured and tested with Qncept business owners.
 
@@ -44,7 +50,8 @@ This is a standard-module baseline. Actual routes, required fields, taxes, accou
 - Custom reports, management dashboards and exports.
 - Integrations (banking, payment gateways, e-invoicing, email/SMS, external CRM/ERP).
 - Egypt/Saudi tax and e-invoicing configuration and certification.
-- Payroll, attendance, leave, recruitment and employee lifecycle extensions.
+- Payroll and country-specific HR/payroll compliance.
+- Custom attendance device integrations and leave/expense approval policies.
 - Data migration, master-data cleansing, opening balances and production cutover.
 - Backup/restore drills, monitoring, production secrets, HTTPS/reverse proxy and performance testing.
 
