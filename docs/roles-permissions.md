@@ -48,6 +48,10 @@ These role bundles do not replace Odoo ACLs or record rules. They do not create 
 
 The Project Manager bundle uses Odoo's standard Project Administrator group. This is broader than task assignment: it includes project configuration/reporting capabilities and the implied mail canned-response administrator group. Validate this scope against the approved job description before assigning it.
 
+## Automated role-boundary tests
+
+The CI suite verifies that Purchase User receives the standard Purchase User group but not Purchase Administrator, and that HR Officer receives employee and time-off officer access without attendance officer, expense approver or recruitment interviewer/officer roles. These checks validate group boundaries; they do not replace model-level record-rule and workflow tests.
+
 ## Required negative tests
 
 - Sales user cannot create or post vendor bills.

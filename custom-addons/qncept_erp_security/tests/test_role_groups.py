@@ -35,6 +35,21 @@ class TestQnceptRoleGroups(TransactionCase):
             "group_ids": [(6, 0, [employee_group.id, role.id])],
         })
 
+    def test_purchase_user_does_not_receive_purchase_administrator_access(self):
+        user = self._create_role_user("qncept-purchase-access-test", "group_qncept_purchase_user")
+        self.assertTrue(user.has_group("purchase.group_purchase_user"))
+        self.assertFalse(user.has_group("purchase.group_purchase_manager"))
+
+    def test_hr_officer_does_not_receive_specialist_hr_roles(self):
+        user = self._create_role_user("qncept-hr-access-test", "group_qncept_hr_officer")
+        self.assertTrue(user.has_group("hr.group_hr_user"))
+        self.assertTrue(user.has_group("hr_holidays.group_hr_holidays_user"))
+        self.assertFalse(user.has_group("hr_attendance.group_hr_attendance_user"))
+        self.assertFalse(user.has_group("hr_expense.group_hr_expense_team_approver"))
+        self.assertFalse(user.has_group("hr_expense.group_hr_expense_user"))
+        self.assertFalse(user.has_group("hr_recruitment.group_hr_recruitment_interviewer"))
+        self.assertFalse(user.has_group("hr_recruitment.group_hr_recruitment_user"))
+
     def test_finance_user_can_create_customer_invoices(self):
         user = self._create_role_user("qncept-finance-access-test", "group_qncept_finance_user")
         can_create_move = self.env["account.move"].with_user(user).browse().has_access("create")
