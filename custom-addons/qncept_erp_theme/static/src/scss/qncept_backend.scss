@@ -129,3 +129,68 @@ html, body, .o_web_client {
   .o_main_navbar .o_menu_sections .dropdown-toggle,
   .o_main_navbar .o_menu_sections .o_nav_entry { transition: none; }
 }
+
+
+/* Qncept theme hardening: use the repository's tracked vector brand asset. */
+.o_main_navbar::before {
+    background-image: url("/qncept_erp_theme/static/src/img/qncept-logo-dark.svg");
+    background-position: left center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+/* Navigation, focus and interaction polish. */
+.o_main_navbar .o_menu_sections :is(button, a, .o_nav_entry):focus-visible,
+.o_main_navbar .o_menu_systray :is(button, a):focus-visible,
+.o_web_client :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--qncept-lavender) !important;
+    outline-offset: 2px;
+}
+.o_main_navbar .o_menu_sections :is(.o_nav_entry, .dropdown-toggle) {
+    transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+}
+.o_main_navbar .o_menu_sections .o_nav_entry.active {
+    border-left: 3px solid var(--qncept-lavender) !important;
+}
+
+/* Improve readability and consistency across common business views. */
+.o_list_view .o_list_table tbody tr:nth-child(even) {
+    background-color: #fcfcff;
+}
+.o_list_view .o_list_table tbody tr.o_data_row.o_selected_row {
+    background-color: #f0efff;
+}
+.o_form_view .o_form_statusbar {
+    border-bottom: 1px solid var(--qncept-border);
+}
+.o_form_view .o_form_sheet .oe_title h1 {
+    letter-spacing: -.02em;
+}
+.o_kanban_view .o_kanban_record,
+.o_kanban_view .o_kanban_quick_create {
+    background: var(--qncept-surface);
+}
+.o_pager,
+.o_cp_pager {
+    color: var(--qncept-muted);
+}
+.o_searchview:focus-within {
+    border-color: var(--qncept-primary);
+    box-shadow: 0 0 0 .15rem rgba(92, 92, 231, .10);
+}
+.o-mail-Chatter .o-mail-Composer,
+.o-mail-Form-chatter .o-mail-Composer {
+    border-radius: 10px;
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
