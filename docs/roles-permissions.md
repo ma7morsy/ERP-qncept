@@ -71,7 +71,7 @@ Model-level ACL checks do not prove record-rule isolation or end-to-end workflow
 - Test non-HR access to private employee fields and HR documents.
 - Extend cross-company read/write tests to Sales User, Finance, Purchase, Inventory and HR roles, and to additional models beyond CRM leads and sales orders.
 - Test portal/backend isolation and portal record ownership.
-- Validate Finance User/Manager posting, payment, reconciliation and configuration boundaries against the approved finance control model.
+- Validate Finance User/Manager posting, payment, reconciliation and configuration boundaries against the approved finance control model. Cross-company account.move read/write denial is covered for both finance roles.
 - Validate Inventory warehouse/location scope and sensitive stock configuration actions.
 
 ## Acceptance

@@ -366,3 +366,40 @@ class TestQnceptRoleGroups(TransactionCase):
                     PurchaseOrder.browse(external_order.id).write({
                         "origin": "unauthorized cross-company update",
                     })
+
+    def test_finance_roles_cannot_access_account_moves_outside_allowed_companies(self):
+        company_a = self.env["res.company"].create({"name": "Qncept Finance Company A"})
+        company_b = self.env["res.company"].create({"name": "Qncept Finance Company B"})
+        partner = self.env["res.partner"].create({"name": "Qncept External Finance Customer"})
+        external_invoice = self.env["account.move"].create({
+            "move_type": "out_invoice",
+            "partner_id": partner.id,
+            "company_id": company_b.id,
+        })
+        employee_group = self.env.ref("base.group_user")
+        for role_xmlid, login in (
+            ("group_qncept_finance_user", "qncept-finance-user-company-a"),
+            ("group_qncept_finance_manager", "qncept-finance-manager-company-a"),
+        ):
+            with self.subTest(role=role_xmlid):
+                role = self.env.ref(f"qncept_erp_security.{role_xmlid}")
+                user = self.env["res.users"].with_context(no_reset_password=True).create({
+                    "name": login,
+                    "login": login,
+                    "email": f"{login}@example.com",
+                    "company_id": company_a.id,
+                    "company_ids": [(6, 0, [company_a.id])],
+                    "group_ids": [(6, 0, [employee_group.id, role.id])],
+                })
+                Move = self.env["account.move"].with_user(user).with_context(
+                    allowed_company_ids=[company_a.id]
+                )
+                self.assertEqual(
+                    Move.search_count([("id", "=", external_invoice.id)]),
+                    0,
+                    "Finance roles must not see journal entries from a disallowed company",
+                )
+                with self.assertRaises(AccessError):
+                    Move.browse(external_invoice.id).write({
+                        "ref": "unauthorized cross-company update",
+                    })
