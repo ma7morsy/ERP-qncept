@@ -1,6 +1,6 @@
 # Qncept Operations Dashboard
 
-A lightweight Odoo Community backend client action that presents operational record counts for CRM opportunities, sales orders, purchase orders, unarchived project tasks and active employees.
+A lightweight Odoo Community backend client action that presents operational record counts for CRM opportunities, sales orders, purchase orders, open project tasks and active employees.
 
 ## Access and data behavior
 
@@ -8,7 +8,6 @@ A lightweight Odoo Community backend client action that presents operational rec
 - Each metric uses the current user's Odoo access rights and record rules.
 - A metric displays an unavailable state when the current user cannot read its model.
 - Counts are not company-wide totals unless the user's record rules grant that scope.
-- The task metric counts non-archived tasks, including tasks in completed stages; it is not an open-work or backlog count.
 - This first version is an operational snapshot, not a financial KPI or accounting report.
 
 ## Installation

@@ -1,6 +1,6 @@
 # Qncept ERP — Roles and Access Baseline
 
-The Qncept ERP Security Roles addon provides real Odoo groups for Sales User/Manager, Finance User/Manager, Purchase User/Manager, Inventory User/Manager, HR Officer and Project Manager. Each Qncept group implies its corresponding Odoo standard group. The groups are installed through the Qncept ERP Suite.
+The Qncept ERP Security Roles addon now provides real Odoo groups for Sales User/Manager, Finance User/Manager, Purchase User/Manager, Inventory User/Manager and HR Officer. Each Qncept group implies its corresponding Odoo standard group. The groups are installed through the Qncept ERP Suite.
 
 These role bundles do not replace Odoo ACLs or record rules. They do not create custom company rules, approval separation, or a complete employee self-service model. Assign roles only after confirming the user's permitted companies and testing the combined permissions in a staging database. Technical administration is not included in any business role.
 
@@ -37,7 +37,7 @@ These role bundles do not replace Odoo ACLs or record rules. They do not create 
 ## Security rules and release gates
 
 1. **Least privilege:** grant only the minimum Qncept role group required. Avoid assigning multiple business roles without reviewing their combined implied permissions.
-2. **Company isolation:** Odoo standard multi-company rules remain in force. An automated negative test confirms a Project Manager limited to Company A cannot create a project in Company B. Cross-company read/write behavior and other roles still require dedicated negative tests.
+2. **Company isolation:** Odoo standard multi-company rules remain in force, but cross-company read/write negative tests have not yet been completed for Qncept roles.
 3. **Ownership/team scope:** test salesperson and team visibility on leads, opportunities, quotations and orders.
 4. **Finance segregation:** separate invoice/bill entry, payment registration, reconciliation and configuration privileges according to the approved control model.
 5. **Purchasing segregation:** separate purchase request initiation, approval and PO confirmation where required.
@@ -54,7 +54,7 @@ The Project Manager bundle uses Odoo's standard Project Administrator group. Thi
 - Inventory operator cannot change accounting configuration.
 - Purchase officer cannot approve their own purchase when an approval separation is required.
 - Non-HR user cannot read private employee fields.
-- User cannot access records belonging to a company outside their permitted company set (the Project Manager project-creation case is covered; read/write cases remain outstanding).
+- User cannot access records belonging to a company outside their permitted company set.
 - Portal user cannot access backend menus or records outside their portal ownership.
 
 ## Acceptance
