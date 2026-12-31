@@ -55,7 +55,9 @@ The CI suite checks both group membership and model-level access:
 - Purchase User receives the standard Purchase User group, not Purchase Administrator, and has model-level create access on accounting moves for the standard vendor-bill workflow. This does not validate bill approval, posting, or company/record-rule scope.
 - HR Officer receives employee and time-off officer access without attendance officer, expense approver, or recruitment interviewer/officer groups. The HR Officer cannot create recruitment applicants at model level; private employee field and record visibility still require dedicated tests.
 - Sales User cannot create accounting moves at model level.
-- Sales User receives Odoo's own-documents sales group and not the all-documents group; Sales Manager receives the all-documents group. This verifies group mapping, not the actual CRM/Sales record-rule results.
+- Sales User CRM visibility is owner-scoped for assigned leads and opportunities; unassigned CRM records remain visible under Odoo's standard rule. Sales Manager can see records assigned to another salesperson.
+- Sales User cannot modify another salesperson's assigned CRM record or sales order; Sales Manager can see another salesperson's sales order.
+- Sales order visibility is owner-scoped for assigned orders. These tests use separate salesperson users and do not yet establish team-based visibility or cross-company behavior.
 - Inventory User cannot create chart-of-account records at model level.
 - Finance User has model-level create access for the standard invoicing workflow.
 - Project Manager cannot create a project in a company outside the user's allowed-company set.
@@ -64,7 +66,7 @@ Model-level ACL checks do not prove record-rule isolation or end-to-end workflow
 
 ## Remaining security validation
 
-- Test salesperson/team ownership and cross-company visibility for leads, opportunities, quotations and orders.
+- Test salesperson/team ownership and cross-company visibility for leads, opportunities, quotations and orders. Current automated tests cover salesperson ownership, but not team-based sharing or cross-company combinations.
 - Test purchase approval separation and whether a requester can approve their own purchase, if the approved policy requires separation.
 - Test non-HR access to private employee fields and HR documents.
 - Test cross-company read/write boundaries for each relevant business role, not only Project Manager project creation.

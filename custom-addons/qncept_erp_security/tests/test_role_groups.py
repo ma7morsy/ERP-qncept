@@ -164,3 +164,73 @@ class TestQnceptRoleGroups(TransactionCase):
         user = self._create_role_user("qncept-hr-recruitment-access-test", "group_qncept_hr_officer")
         can_create_applicant = self.env["hr.applicant"].with_user(user).browse().has_access("create")
         self.assertFalse(can_create_applicant, "HR Officer must not receive recruitment officer create access")
+    def test_sales_user_crm_visibility_is_owner_scoped_and_manager_sees_all(self):
+        owner = self._create_role_user("qncept-crm-owner-test", "group_qncept_sales_user")
+        viewer = self._create_role_user("qncept-crm-viewer-test", "group_qncept_sales_user")
+        manager = self._create_role_user("qncept-crm-manager-test", "group_qncept_sales_manager")
+        lead = self.env["crm.lead"].create({
+            "name": "Private lead owned by another salesperson",
+            "type": "lead",
+            "user_id": owner.id,
+            "company_id": self.env.company.id,
+        })
+        opportunity = self.env["crm.lead"].create({
+            "name": "Private opportunity owned by another salesperson",
+            "type": "opportunity",
+            "user_id": owner.id,
+            "company_id": self.env.company.id,
+        })
+        unassigned = self.env["crm.lead"].create({
+            "name": "Unassigned CRM record",
+            "type": "lead",
+            "user_id": False,
+            "company_id": self.env.company.id,
+        })
+        crm_as_viewer = self.env["crm.lead"].with_user(viewer)
+        self.assertEqual(crm_as_viewer.search_count([("id", "=", lead.id)]), 0)
+        self.assertEqual(crm_as_viewer.search_count([("id", "=", opportunity.id)]), 0)
+        self.assertEqual(crm_as_viewer.search_count([("id", "=", unassigned.id)]), 1)
+        crm_as_manager = self.env["crm.lead"].with_user(manager)
+        self.assertEqual(crm_as_manager.search_count([("id", "=", lead.id)]), 1)
+        self.assertEqual(crm_as_manager.search_count([("id", "=", opportunity.id)]), 1)
+
+    def test_sales_user_cannot_modify_another_salespersons_crm_record(self):
+        owner = self._create_role_user("qncept-crm-write-owner-test", "group_qncept_sales_user")
+        viewer = self._create_role_user("qncept-crm-write-viewer-test", "group_qncept_sales_user")
+        lead = self.env["crm.lead"].create({
+            "name": "CRM record protected by owner rule",
+            "type": "lead",
+            "user_id": owner.id,
+            "company_id": self.env.company.id,
+        })
+        lead_as_viewer = self.env["crm.lead"].with_user(viewer).browse(lead.id)
+        with self.assertRaises(AccessError):
+            lead_as_viewer.write({"name": "Unauthorized CRM update"})
+
+    def test_sales_user_sales_order_visibility_is_owner_scoped_and_manager_sees_all(self):
+        owner = self._create_role_user("qncept-order-owner-test", "group_qncept_sales_user")
+        viewer = self._create_role_user("qncept-order-viewer-test", "group_qncept_sales_user")
+        manager = self._create_role_user("qncept-order-manager-test", "group_qncept_sales_manager")
+        partner = self.env["res.partner"].create({"name": "Qncept Sales Scope Test Customer"})
+        order = self.env["sale.order"].create({
+            "partner_id": partner.id,
+            "user_id": owner.id,
+            "company_id": self.env.company.id,
+        })
+        orders_as_viewer = self.env["sale.order"].with_user(viewer)
+        self.assertEqual(orders_as_viewer.search_count([("id", "=", order.id)]), 0)
+        orders_as_manager = self.env["sale.order"].with_user(manager)
+        self.assertEqual(orders_as_manager.search_count([("id", "=", order.id)]), 1)
+
+    def test_sales_user_cannot_modify_another_salespersons_order(self):
+        owner = self._create_role_user("qncept-order-write-owner-test", "group_qncept_sales_user")
+        viewer = self._create_role_user("qncept-order-write-viewer-test", "group_qncept_sales_user")
+        partner = self.env["res.partner"].create({"name": "Qncept Sales Order Write Test Customer"})
+        order = self.env["sale.order"].create({
+            "partner_id": partner.id,
+            "user_id": owner.id,
+            "company_id": self.env.company.id,
+        })
+        order_as_viewer = self.env["sale.order"].with_user(viewer).browse(order.id)
+        with self.assertRaises(AccessError):
+            order_as_viewer.write({"client_order_ref": "unauthorized"})
