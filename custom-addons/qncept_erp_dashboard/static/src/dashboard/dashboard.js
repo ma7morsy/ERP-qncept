@@ -10,14 +10,20 @@ export class QnceptOperationsDashboard extends Component {
     setup() {
         this.orm = useService("orm");
         this.state = useState({ loading: true, metrics: [], error: false });
-        onWillStart(async () => {
-            const definitions = [
-                { label: "Open Opportunities", model: "crm.lead", domain: [["type", "=", "opportunity"], ["active", "=", true]] },
-                { label: "Sales Orders", model: "sale.order", domain: [["state", "in", ["sale", "done"]]] },
-                { label: "Purchase Orders", model: "purchase.order", domain: [["state", "in", ["purchase", "done"]]] },
-                { label: "Unarchived Tasks", model: "project.task", domain: [["active", "=", true]] },
-                { label: "Employees", model: "hr.employee", domain: [["active", "=", true]] },
-            ];
+        onWillStart(() => this.loadMetrics());
+    }
+
+    async loadMetrics() {
+        this.state.loading = true;
+        this.state.error = false;
+        const definitions = [
+            { label: "Open Opportunities", model: "crm.lead", domain: [["type", "=", "opportunity"], ["active", "=", true]] },
+            { label: "Sales Orders", model: "sale.order", domain: [["state", "in", ["sale", "done"]]] },
+            { label: "Purchase Orders", model: "purchase.order", domain: [["state", "in", ["purchase", "done"]]] },
+            { label: "Unarchived Tasks", model: "project.task", domain: [["active", "=", true]] },
+            { label: "Employees", model: "hr.employee", domain: [["active", "=", true]] },
+        ];
+        try {
             const results = await Promise.all(definitions.map(async (item) => {
                 try {
                     const value = await this.orm.searchCount(item.model, item.domain);
@@ -28,8 +34,9 @@ export class QnceptOperationsDashboard extends Component {
             }));
             this.state.metrics = results;
             this.state.error = results.every((item) => !item.available);
+        } finally {
             this.state.loading = false;
-        });
+        }
     }
 }
 

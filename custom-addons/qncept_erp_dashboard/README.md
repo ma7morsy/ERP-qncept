@@ -8,6 +8,7 @@ A lightweight Odoo Community backend client action that presents operational rec
 - Each metric uses the current user's Odoo access rights and record rules.
 - A metric displays an unavailable state when the current user cannot read its model.
 - Counts are not company-wide totals unless the user's record rules grant that scope.
+- Use the Refresh action to reload the snapshot; metrics are not refreshed automatically.
 - The task metric counts non-archived tasks, including tasks in completed stages; it is not an open-work or backlog count.
 - This first version is an operational snapshot, not a financial KPI or accounting report.
 
