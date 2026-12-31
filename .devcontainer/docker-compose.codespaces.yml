@@ -1,0 +1,12 @@
+services:
+  db:
+    environment:
+      POSTGRES_DB: qncept_erp
+  odoo:
+    ports:
+      - "8069:8069"
+    command:
+      - odoo
+      - --config=/etc/odoo/odoo.conf
+      - --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+      - --list-db=True
