@@ -1,0 +1,53 @@
+// QNCEPT ERP authentication screens
+.qncept_login_card {
+    width: min(100% - 2rem, 440px) !important;
+    max-width: 440px !important;
+    border: 1px solid #eceafa !important;
+    border-radius: 18px !important;
+    background: #fff !important;
+    box-shadow: 0 24px 70px rgba(9, 20, 58, .12) !important;
+    overflow: hidden;
+
+    .card-body { padding: 2.25rem !important; }
+    .oe_login_form { text-align: left; }
+    .form-label { color: #0d1030; font-weight: 600; margin-bottom: .45rem; }
+    .form-control {
+        min-height: 48px;
+        border: 1px solid #dcd9ed;
+        border-radius: 9px;
+        padding: .7rem .85rem;
+        box-shadow: none;
+        &:focus { border-color: #5b3df5; box-shadow: 0 0 0 .2rem rgba(91, 61, 245, .12); }
+    }
+    .btn-primary {
+        min-height: 48px;
+        border: 0;
+        border-radius: 9px;
+        background: #5b3df5;
+        font-weight: 650;
+        &:hover { background: #4c2fe0; }
+    }
+    .o_show_password { border-radius: 0 9px 9px 0; }
+}
+.qncept-login-brand {
+    margin: 0 auto 1.8rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eceafa;
+}
+.qncept-login-logo { display: block; width: 190px; max-width: 75%; height: auto; margin: 0 auto .4rem; }
+.qncept-login-product { color: #5b3df5; font-size: .82rem; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; }
+.qncept-login-tagline { margin: .8rem 0 0; color: #59608a; font-size: .9rem; }
+.qncept-login-footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #eceafa; color: #7b809d; font-size: .78rem; }
+body:has(.qncept_login_card) {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(91, 61, 245, .10), transparent 30%),
+      radial-gradient(circle at 88% 88%, rgba(9, 20, 58, .08), transparent 28%),
+      #f8f7fd !important;
+}
+@media (max-width: 575.98px) {
+    .qncept_login_card {
+        width: calc(100% - 1.25rem) !important;
+        .card-body { padding: 1.5rem !important; }
+    }
+}
