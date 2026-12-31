@@ -18,7 +18,7 @@ These role bundles do not replace Odoo ACLs or record rules. They do not create 
 | Inventory Operator | Qncept / Inventory User | Configure warehouse/location scope and operation types |
 | Inventory Manager | Qncept / Inventory Manager | Confirm stock configuration and valuation privileges |
 | HR Officer | Qncept / HR Officer | Confirm employee privacy, attendance, leave, expenses and recruitment scope |
-| Project Manager | No Qncept bundle yet | Define project visibility, timesheet review and employee data requirements |
+| Project Manager | Qncept / Project Manager | Review project-wide visibility, task administration, stages and reporting access before assignment |
 | Employee / Portal User | No Qncept bundle yet | Configure standard employee self-service and portal ownership separately |
 
 ## Implemented group mapping
@@ -32,6 +32,7 @@ These role bundles do not replace Odoo ACLs or record rules. They do not create 
 - Inventory User → stock.group_stock_user
 - Inventory Manager → stock.group_stock_manager
 - HR Officer → hr.group_hr_user and hr_holidays.group_hr_holidays_user
+- Project Manager → project.group_project_manager (which also implies Project User and Odoo's mail canned-response administrator group)
 
 ## Security rules and release gates
 
@@ -44,6 +45,8 @@ These role bundles do not replace Odoo ACLs or record rules. They do not create 
 7. **HR privacy:** test private employee fields and HR documents with non-HR users.
 8. **Expenses, attendance and recruitment:** these are installed standard apps, but the Qncept HR bundle does not yet assign their specialist groups or define custom policies.
 9. **Administrator accounts:** keep technical administration separate from day-to-day business accounts.
+
+The Project Manager bundle uses Odoo's standard Project Administrator group. This is broader than task assignment: it includes project configuration/reporting capabilities and the implied mail canned-response administrator group. Validate this scope against the approved job description before assigning it.
 
 ## Required negative tests
 
