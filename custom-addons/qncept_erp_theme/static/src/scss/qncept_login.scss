@@ -1,0 +1,207 @@
+/* Qncept split-screen login — based on the approved brand reference. */
+body:has(.qncept-login-shell) {
+  min-height: 100vh;
+  background: #f4f3ff !important;
+  color: #101b3b;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+body:has(.qncept-login-shell) #wrapwrap,
+body:has(.qncept-login-shell) #wrapwrap > main {
+  min-height: 100vh;
+}
+.qncept-login-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 45.5%) minmax(0, 54.5%);
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: none !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 4px 0 0 !important;
+}
+.qncept-login-aside {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - 4px);
+  padding: clamp(30px, 3.2vw, 56px);
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(145deg, #10183f 0%, #20216e 56%, #5941d7 100%);
+  border-radius: 0 36px 36px 0;
+}
+.qncept-login-aside-content { width: 100%; max-width: 560px; }
+.qncept-login-logo { display: block; object-fit: contain; }
+.qncept-login-logo-on-dark { width: 208px; max-width: 65%; height: auto; margin-bottom: 28px; }
+.qncept-login-aside h1 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(30px, 2.25vw, 38px);
+  line-height: 1.12;
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+.qncept-login-tagline {
+  max-width: 440px;
+  margin: 0 0 18px;
+  color: rgba(255,255,255,.92);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.qncept-login-features {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+.qncept-login-features li { display: flex; align-items: center; gap: 14px; }
+.qncept-login-features li span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 18px;
+  color: #fff;
+  font-size: 19px;
+  line-height: 1;
+}
+.qncept-login-chart {
+  display: flex;
+  align-items: stretch;
+  width: min(375px, 100%);
+  height: 150px;
+  margin-top: 22px;
+  padding: 7px;
+  overflow: hidden;
+  background: #081331;
+  border: 2px solid rgba(169,155,255,.35);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(3,8,35,.16);
+}
+.qncept-login-chart-rail { width: 24%; background: #081331; }
+.qncept-login-chart-bars {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 16px;
+  background: #fff;
+}
+.qncept-login-chart-bars i {
+  display: block;
+  flex: 1;
+  max-width: 28px;
+  background: #8b75f1;
+  border-radius: 3px 3px 0 0;
+}
+.qncept-login-chart-bars i:nth-child(1) { height: 34%; }
+.qncept-login-chart-bars i:nth-child(2) { height: 48%; }
+.qncept-login-chart-bars i:nth-child(3) { height: 53%; }
+.qncept-login-chart-bars i:nth-child(4) { height: 70%; }
+.qncept-login-chart-bars i:nth-child(5) { height: 61%; }
+.qncept-login-chart-bars i:nth-child(6) { height: 80%; }
+.qncept-login-chart-bars i:nth-child(7) { height: 92%; }
+
+.qncept-login-shell > .card {
+  align-self: center;
+  justify-self: center;
+  width: min(518px, calc(100% - 64px));
+  max-width: 518px !important;
+  margin: 0 !important;
+  background: #fff !important;
+  border: 1px solid rgba(25, 28, 65, .035) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 55px rgba(39, 31, 108, .09) !important;
+}
+.qncept-login-shell > .card > .card-body { padding: 34px 36px 30px; }
+.qncept-login-shell > .card .card-body > .text-center.pb-3.border-bottom.mb-4 { display: none !important; }
+.qncept-login-card-heading { margin-bottom: 24px; text-align: center; }
+.qncept-login-logo-on-light { width: 210px; max-width: 72%; height: auto; margin: 0 auto 14px; }
+.qncept-login-card-heading h2 {
+  margin: 0 0 8px;
+  color: #101b3b;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+.qncept-login-card-heading p { margin: 0; color: #777b91; font-size: 13px; }
+.qncept-login-shell .oe_login_form label { color: #17213e; font-size: 13px; font-weight: 600; }
+.qncept-login-shell .oe_login_form .form-control {
+  min-height: 46px;
+  padding: 10px 13px;
+  color: #17213e;
+  background: #fff;
+  border: 1px solid #e4e5ed;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.qncept-login-shell .oe_login_form .form-control:focus {
+  border-color: #6650e8;
+  box-shadow: 0 0 0 3px rgba(102,80,232,.12);
+}
+.qncept-login-shell .oe_login_form .input-group .btn {
+  min-height: 46px;
+  color: #6650e8;
+  background: #fff;
+  border-color: #e4e5ed;
+  border-radius: 0 10px 10px 0;
+}
+.qncept-login-shell .oe_login_buttons { padding-top: 14px !important; }
+.qncept-login-shell .oe_login_buttons .btn-primary {
+  min-height: 50px;
+  color: #fff;
+  background: #5b3bea !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  font-size: 15px;
+  font-weight: 650;
+  box-shadow: 0 7px 16px rgba(91,59,234,.18);
+}
+.qncept-login-shell .oe_login_buttons .btn-primary:hover { background: #4930d4 !important; }
+.qncept-login-shell .oe_login_form .alert { border-radius: 9px; }
+.qncept-login-shell .card-body > .text-center.small {
+  margin-top: 24px !important;
+  padding-top: 14px !important;
+  color: #777b91;
+  border-top: 0 !important;
+  font-size: 12px;
+}
+.qncept-login-shell .card-body > .text-center.small a { color: #777b91; text-decoration: none; }
+@media (max-width: 900px) {
+  .qncept-login-shell { grid-template-columns: minmax(0, 42%) minmax(0, 58%); }
+  .qncept-login-aside { padding: 34px 26px; }
+  .qncept-login-chart { height: 125px; }
+  .qncept-login-shell > .card { width: calc(100% - 40px); }
+  .qncept-login-shell > .card > .card-body { padding: 28px 24px; }
+}
+@media (max-width: 680px) {
+  .qncept-login-shell { display: flex; flex-direction: column; padding: 0 !important; }
+  .qncept-login-aside {
+    min-height: auto;
+    padding: 26px 24px 28px;
+    border-radius: 0 0 24px 24px;
+  }
+  .qncept-login-logo-on-dark { width: 158px; margin-bottom: 18px; }
+  .qncept-login-aside h1 { font-size: 27px; margin-bottom: 8px; }
+  .qncept-login-tagline { margin-bottom: 14px; font-size: 14px; }
+  .qncept-login-features { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px 12px; font-size: 12px; }
+  .qncept-login-features li { gap: 7px; }
+  .qncept-login-chart { display: none; }
+  .qncept-login-shell > .card {
+    width: calc(100% - 32px);
+    margin: 22px auto 28px !important;
+    align-self: center;
+  }
+  .qncept-login-shell > .card > .card-body { padding: 26px 22px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qncept-login-shell *, .qncept-login-shell *::before, .qncept-login-shell *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="qncept_login_layout" inherit_id="web.login_layout" name="Qncept branded login layout">
+        <xpath expr="//div[hasclass('container')]" position="attributes">
+            <attribute name="class">qncept-login-shell</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('card')]" position="before">
+            <section class="qncept-login-aside" aria-label="Qncept ERP overview">
+                <div class="qncept-login-aside-content">
+                    <img class="qncept-login-logo qncept-login-logo-on-dark"
+                         src="/qncept_erp_theme/static/src/img/qncept-logo-dark.svg"
+                         alt="Qncept Software Development"/>
+                    <h1>ERP Systems</h1>
+                    <p class="qncept-login-tagline">A Unified ERP Platform to Manage Your Business Operations</p>
+                    <ul class="qncept-login-features">
+                        <li><span aria-hidden="true">▦</span> Finance &amp; Accounting</li>
+                        <li><span aria-hidden="true">◇</span> Inventory &amp; Procurement</li>
+                        <li><span aria-hidden="true">♧</span> Sales &amp; CRM</li>
+                        <li><span aria-hidden="true">⚙</span> Operations &amp; Projects</li>
+                        <li><span aria-hidden="true">▥</span> Reports &amp; Analytics</li>
+                    </ul>
+                    <div class="qncept-login-chart" aria-hidden="true">
+                        <div class="qncept-login-chart-rail"></div>
+                        <div class="qncept-login-chart-bars">
+                            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </xpath>
+        <xpath expr="//div[hasclass('card-body')]/t[@t-out='0']" position="before">
+            <div class="qncept-login-card-heading">
+                <img class="qncept-login-logo qncept-login-logo-on-light"
+                     src="/qncept_erp_theme/static/src/img/qncept-logo-light.svg"
+                     alt="Qncept Software Development"/>
+                <h2>ERP Systems</h2>
+                <p>Sign in to your account</p>
+            </div>
+        </xpath>
+    </template>
+</odoo>
